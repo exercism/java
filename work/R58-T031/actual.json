@@ -1,0 +1,38 @@
+{
+  "canonical_entry_count": 10,
+  "canonical_exclusion_count": 0,
+  "selected_cases": {
+    "e0c08b07-9028-4d5f-91e1-d178fead8e1a": {
+      "test_name": "testThreeLetters",
+      "display_name": "puzzle with three letters",
+      "puzzle": "I + BB == ILL",
+      "expected": {
+        "I": 1,
+        "B": 9,
+        "L": 0
+      },
+      "rationale": "Alphametics.generate() assigns one unused digit to each character. Alphametics.isSumTally() passes mapToNumber() values for I, BB, and ILL; I=1, B=9, L=0 gives 1 + 99 == 100."
+    },
+    "a504ee41-cb92-4ec2-9f11-c37e95ab3f25": {
+      "test_name": "testUniqueValue",
+      "display_name": "solution must have unique value for each letter",
+      "puzzle": "A == B",
+      "expected": "UnsolvablePuzzleException",
+      "rationale": "Alphametics.generate() uses a boolean[10] to prevent reuse of a digit, so A and B cannot receive the same digit. isSumTally() then cannot find a distinct-digit mapping for A == B, and solve() throws UnsolvablePuzzleException."
+    },
+    "4e3b81d2-be7b-4c5c-9a80-cd72bc6d465a": {
+      "test_name": "testLeadingZero",
+      "display_name": "leading zero solution is invalid",
+      "puzzle": "ACA + DD == BD",
+      "expected": "UnsolvablePuzzleException",
+      "rationale": "isLeadingDigitZero() inspects the first character of every addend and the result. A, D, or B mapped to zero would be a leading digit in ACA, DD, or BD, so the valid-permutation base case rejects it and solve() throws UnsolvablePuzzleException."
+    }
+  },
+  "gradle_return_code": 0,
+  "test_counts": {
+    "tests": 13,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 9
+  }
+}
