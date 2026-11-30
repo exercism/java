@@ -4,12 +4,15 @@
 
 [e0c08b07-9028-4d5f-91e1-d178fead8e1a]
 description = "puzzle with three letters"
+comment = "Included: covered by AlphameticsTest.testThreeLetters (I + BB == ILL); Alphametics.generate() assigns distinct digits and isSumTally() verifies 1 + 99 == 100."
 
 [a504ee41-cb92-4ec2-9f11-c37e95ab3f25]
 description = "solution must have unique value for each letter"
+comment = "Included: covered by AlphameticsTest.testUniqueValue (A == B); Alphametics.generate() uses boolean[10] to prevent duplicate digits, so no solution exists and solve() throws UnsolvablePuzzleException."
 
 [4e3b81d2-be7b-4c5c-9a80-cd72bc6d465a]
 description = "leading zero solution is invalid"
+comment = "Included: covered by AlphameticsTest.testLeadingZero (ACA + DD == BD); Alphametics.isLeadingDigitZero() rejects mappings where a leading letter is zero, throwing UnsolvablePuzzleException."
 
 [8a3e3168-d1ee-4df7-94c7-b9c54845ac3a]
 description = "puzzle with two digits final carry"

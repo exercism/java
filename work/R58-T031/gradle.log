@@ -1,4 +1,3 @@
-Starting a Gradle Daemon (subsequent builds will be faster)
 > Task :compileJava
 > Task :processResources NO-SOURCE
 > Task :classes
@@ -34,6 +33,6 @@ R58T031CanonicalCasesTest > leading zero solution is invalid PASSED
 
 R58T031CanonicalCasesTest > solution must have unique value for each letter PASSED
 
-BUILD SUCCESSFUL in 5s
+BUILD SUCCESSFUL in 696ms
 3 actionable tasks: 3 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html
