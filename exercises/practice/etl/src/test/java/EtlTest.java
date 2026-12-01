@@ -2,137 +2,101 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-
 public class EtlTest {
+
     private final Etl etl = new Etl();
 
     @Test
     @DisplayName("single letter")
-    public void testTransformOneValue() {
-        Map<Integer, List<String>> old = new HashMap<Integer, List<String>>() {
-            {
-                put(1, Arrays.asList("A"));
-            }
-        };
-        old = Collections.unmodifiableMap(old);
+    public void singleLetter() {
+        Map<Integer, List<String>> legacy = Map.ofEntries(Map.entry(1, List.of("A")));
+        Map<String, Integer> expected = Map.ofEntries(Map.entry("a", 1));
 
-        Map<String, Integer> expected = new HashMap<String, Integer>() {
-            {
-                put("a", 1);
-            }
-        };
-        expected = Collections.unmodifiableMap(expected);
-
-        assertThat(etl.transform(old)).isEqualTo(expected);
+        assertThat(etl.transform(legacy)).isEqualTo(expected);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("single score with multiple letters")
-    public void testTransformMoreValues() {
-        Map<Integer, List<String>> old = new HashMap<Integer, List<String>>() {
-            {
-                put(1, Arrays.asList("A", "E", "I", "O", "U"));
-            }
-        };
-        old = Collections.unmodifiableMap(old);
+    public void singleScoreWithMultipleLetters() {
+        Map<Integer, List<String>> legacy = Map.ofEntries(Map.entry(1, List.of("A", "E", "I", "O", "U")));
+        Map<String, Integer> expected = Map.ofEntries(
+                Map.entry("a", 1),
+                Map.entry("e", 1),
+                Map.entry("i", 1),
+                Map.entry("o", 1),
+                Map.entry("u", 1)
+        );
 
-        Map<String, Integer> expected = new HashMap<String, Integer>() {
-            {
-                put("a", 1);
-                put("e", 1);
-                put("i", 1);
-                put("o", 1);
-                put("u", 1);
-            }
-        };
-        expected = Collections.unmodifiableMap(expected);
-
-        assertThat(etl.transform(old)).isEqualTo(expected);
+        assertThat(etl.transform(legacy)).isEqualTo(expected);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("multiple scores with multiple letters")
-    public void testMoreKeys() {
-        Map<Integer, List<String>> old = new HashMap<Integer, List<String>>() {
-            {
-                put(1, Arrays.asList("A", "E"));
-                put(2, Arrays.asList("D", "G"));
-            }
-        };
-        old = Collections.unmodifiableMap(old);
+    public void multipleScoresWithMultipleLetters() {
+        Map<Integer, List<String>> legacy = Map.ofEntries(
+                Map.entry(1, List.of("A", "E")),
+                Map.entry(2, List.of("D", "G"))
+        );
+        Map<String, Integer> expected = Map.ofEntries(
+                Map.entry("a", 1),
+                Map.entry("d", 2),
+                Map.entry("e", 1),
+                Map.entry("g", 2)
+        );
 
-        Map<String, Integer> expected = new HashMap<String, Integer>() {
-            {
-                put("a", 1);
-                put("e", 1);
-                put("d", 2);
-                put("g", 2);
-            }
-        };
-        expected = Collections.unmodifiableMap(expected);
-
-        assertThat(etl.transform(old)).isEqualTo(expected);
+        assertThat(etl.transform(legacy)).isEqualTo(expected);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("multiple scores with differing numbers of letters")
-    public void testFullDataset() {
-        Map<Integer, List<String>> old = new HashMap<Integer, List<String>>() {
-            {
-                put(1, Arrays.asList("A", "E", "I", "O", "U", "L", "N", "R", "S", "T"));
-                put(2, Arrays.asList("D", "G"));
-                put(3, Arrays.asList("B", "C", "M", "P"));
-                put(4, Arrays.asList("F", "H", "V", "W", "Y"));
-                put(5, Arrays.asList("K"));
-                put(8, Arrays.asList("J", "X"));
-                put(10, Arrays.asList("Q", "Z"));
-            }
-        };
-        old = Collections.unmodifiableMap(old);
+    public void multipleScoresWithDifferingNumbersOfLetters() {
+        Map<Integer, List<String>> legacy = Map.ofEntries(
+                Map.entry(1, List.of("A", "E", "I", "O", "U", "L", "N", "R", "S", "T")),
+                Map.entry(2, List.of("D", "G")),
+                Map.entry(3, List.of("B", "C", "M", "P")),
+                Map.entry(4, List.of("F", "H", "V", "W", "Y")),
+                Map.entry(5, List.of("K")),
+                Map.entry(8, List.of("J", "X")),
+                Map.entry(10, List.of("Q", "Z"))
+        );
+        Map<String, Integer> expected = Map.ofEntries(
+                Map.entry("a", 1),
+                Map.entry("b", 3),
+                Map.entry("c", 3),
+                Map.entry("d", 2),
+                Map.entry("e", 1),
+                Map.entry("f", 4),
+                Map.entry("g", 2),
+                Map.entry("h", 4),
+                Map.entry("i", 1),
+                Map.entry("j", 8),
+                Map.entry("k", 5),
+                Map.entry("l", 1),
+                Map.entry("m", 3),
+                Map.entry("n", 1),
+                Map.entry("o", 1),
+                Map.entry("p", 3),
+                Map.entry("q", 10),
+                Map.entry("r", 1),
+                Map.entry("s", 1),
+                Map.entry("t", 1),
+                Map.entry("u", 1),
+                Map.entry("v", 4),
+                Map.entry("w", 4),
+                Map.entry("x", 8),
+                Map.entry("y", 4),
+                Map.entry("z", 10)
+        );
 
-        Map<String, Integer> expected = new HashMap<String, Integer>() {
-            {
-                put("a", 1);
-                put("b", 3);
-                put("c", 3);
-                put("d", 2);
-                put("e", 1);
-                put("f", 4);
-                put("g", 2);
-                put("h", 4);
-                put("i", 1);
-                put("j", 8);
-                put("k", 5);
-                put("l", 1);
-                put("m", 3);
-                put("n", 1);
-                put("o", 1);
-                put("p", 3);
-                put("q", 10);
-                put("r", 1);
-                put("s", 1);
-                put("t", 1);
-                put("u", 1);
-                put("v", 4);
-                put("w", 4);
-                put("x", 8);
-                put("y", 4);
-                put("z", 10);
-            }
-        };
-        expected = Collections.unmodifiableMap(expected);
-
-        assertThat(etl.transform(old)).isEqualTo(expected);
+        assertThat(etl.transform(legacy)).isEqualTo(expected);
     }
+
 }

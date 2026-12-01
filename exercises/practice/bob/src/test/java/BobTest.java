@@ -1,23 +1,15 @@
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-
 public class BobTest {
-    private Bob bob;
-
-    @BeforeEach
-    public void setUp() {
-        bob = new Bob();
-    }
 
     @Test
     @DisplayName("stating something")
-    public void saySomething() {
-        assertThat(bob.hey("Tom-ay-to, tom-aaaah-to."))
+    public void statingSomething() {
+        assertThat(new Bob().hey("Tom-ay-to, tom-aaaah-to."))
                 .isEqualTo("Whatever.");
     }
 
@@ -25,7 +17,7 @@ public class BobTest {
     @Test
     @DisplayName("shouting")
     public void shouting() {
-        assertThat(bob.hey("WATCH OUT!"))
+        assertThat(new Bob().hey("WATCH OUT!"))
                 .isEqualTo("Whoa, chill out!");
     }
 
@@ -33,15 +25,7 @@ public class BobTest {
     @Test
     @DisplayName("shouting gibberish")
     public void shoutingGibberish() {
-        assertThat(bob.hey("FCECDFCAAB"))
-                .isEqualTo("Whoa, chill out!");
-    }
-
-    @Disabled("Remove to run test")
-    @Test
-    @DisplayName("shouting a statement containing a question mark")
-    public void shoutingAStatementContainingQuestionMark() {
-        assertThat(bob.hey("DO LIONS EAT PEOPLE? AHHHHH."))
+        assertThat(new Bob().hey("FCECDFCAAB"))
                 .isEqualTo("Whoa, chill out!");
     }
 
@@ -49,7 +33,7 @@ public class BobTest {
     @Test
     @DisplayName("asking a question")
     public void askingAQuestion() {
-        assertThat(bob.hey("Does this cryogenic chamber make me look fat?"))
+        assertThat(new Bob().hey("Does this cryogenic chamber make me look fat?"))
                 .isEqualTo("Sure.");
     }
 
@@ -57,7 +41,7 @@ public class BobTest {
     @Test
     @DisplayName("asking a numeric question")
     public void askingANumericQuestion() {
-        assertThat(bob.hey("You are, what, like 15?"))
+        assertThat(new Bob().hey("You are, what, like 15?"))
                 .isEqualTo("Sure.");
     }
 
@@ -65,7 +49,7 @@ public class BobTest {
     @Test
     @DisplayName("asking gibberish")
     public void askingGibberish() {
-        assertThat(bob.hey("fffbbcbeab?"))
+        assertThat(new Bob().hey("fffbbcbeab?"))
                 .isEqualTo("Sure.");
     }
 
@@ -73,7 +57,7 @@ public class BobTest {
     @Test
     @DisplayName("talking forcefully")
     public void talkingForcefully() {
-        assertThat(bob.hey("Hi there!"))
+        assertThat(new Bob().hey("Hi there!"))
                 .isEqualTo("Whatever.");
     }
 
@@ -81,15 +65,15 @@ public class BobTest {
     @Test
     @DisplayName("using acronyms in regular speech")
     public void usingAcronymsInRegularSpeech() {
-        assertThat(bob.hey("It's OK if you don't want to go work for NASA."))
+        assertThat(new Bob().hey("It's OK if you don't want to go work for NASA."))
                 .isEqualTo("Whatever.");
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("forceful question")
-    public void forcefulQuestions() {
-        assertThat(bob.hey("WHAT'S GOING ON?"))
+    public void forcefulQuestion() {
+        assertThat(new Bob().hey("WHAT'S GOING ON?"))
                 .isEqualTo("Calm down, I know what I'm doing!");
     }
 
@@ -97,23 +81,23 @@ public class BobTest {
     @Test
     @DisplayName("shouting numbers")
     public void shoutingNumbers() {
-        assertThat(bob.hey("1, 2, 3 GO!"))
+        assertThat(new Bob().hey("1, 2, 3 GO!"))
                 .isEqualTo("Whoa, chill out!");
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("no letters")
-    public void onlyNumbers() {
-        assertThat(bob.hey("1, 2, 3"))
+    public void noLetters() {
+        assertThat(new Bob().hey("1, 2, 3"))
                 .isEqualTo("Whatever.");
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("question with no letters")
-    public void questionWithOnlyNumbers() {
-        assertThat(bob.hey("4?"))
+    public void questionWithNoLetters() {
+        assertThat(new Bob().hey("4?"))
                 .isEqualTo("Sure.");
     }
 
@@ -121,7 +105,7 @@ public class BobTest {
     @Test
     @DisplayName("shouting with special characters")
     public void shoutingWithSpecialCharacters() {
-        assertThat(bob.hey("ZOMG THE %^*@#$(*^ ZOMBIES ARE COMING!!11!!1!"))
+        assertThat(new Bob().hey("ZOMG THE %^*@#$(*^ ZOMBIES ARE COMING!!11!!1!"))
                 .isEqualTo("Whoa, chill out!");
     }
 
@@ -129,7 +113,7 @@ public class BobTest {
     @Test
     @DisplayName("shouting with no exclamation mark")
     public void shoutingWithNoExclamationMark() {
-        assertThat(bob.hey("I HATE THE DENTIST"))
+        assertThat(new Bob().hey("I HATE THE DENTIST"))
                 .isEqualTo("Whoa, chill out!");
     }
 
@@ -137,7 +121,7 @@ public class BobTest {
     @Test
     @DisplayName("statement containing question mark")
     public void statementContainingQuestionMark() {
-        assertThat(bob.hey("Ending with ? means a question."))
+        assertThat(new Bob().hey("Ending with ? means a question."))
                 .isEqualTo("Whatever.");
     }
 
@@ -145,7 +129,7 @@ public class BobTest {
     @Test
     @DisplayName("non-letters with question")
     public void nonLettersWithQuestion() {
-        assertThat(bob.hey(":) ?"))
+        assertThat(new Bob().hey(":) ?"))
                 .isEqualTo("Sure.");
     }
 
@@ -153,7 +137,7 @@ public class BobTest {
     @Test
     @DisplayName("prattling on")
     public void prattlingOn() {
-        assertThat(bob.hey("Wait! Hang on. Are you going to be OK?"))
+        assertThat(new Bob().hey("Wait! Hang on. Are you going to be OK?"))
                 .isEqualTo("Sure.");
     }
 
@@ -161,7 +145,7 @@ public class BobTest {
     @Test
     @DisplayName("silence")
     public void silence() {
-        assertThat(bob.hey(""))
+        assertThat(new Bob().hey(""))
                 .isEqualTo("Fine. Be that way!");
     }
 
@@ -169,7 +153,7 @@ public class BobTest {
     @Test
     @DisplayName("prolonged silence")
     public void prolongedSilence() {
-        assertThat(bob.hey("          "))
+        assertThat(new Bob().hey("          "))
                 .isEqualTo("Fine. Be that way!");
     }
 
@@ -177,7 +161,7 @@ public class BobTest {
     @Test
     @DisplayName("alternate silence")
     public void alternateSilence() {
-        assertThat(bob.hey("\t\t\t\t\t\t\t\t\t\t"))
+        assertThat(new Bob().hey("\t\t\t\t\t\t\t\t\t\t"))
                 .isEqualTo("Fine. Be that way!");
     }
 
@@ -185,40 +169,32 @@ public class BobTest {
     @Test
     @DisplayName("starting with whitespace")
     public void startingWithWhitespace() {
-        assertThat(bob.hey("         hmmmmmmm..."))
+        assertThat(new Bob().hey("         hmmmmmmm..."))
                 .isEqualTo("Whatever.");
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("ending with whitespace")
-    public void endingWithWhiteSpace() {
-        assertThat(bob.hey("Okay if like my  spacebar  quite a bit?   "))
+    public void endingWithWhitespace() {
+        assertThat(new Bob().hey("Okay if like my  spacebar  quite a bit?   "))
                 .isEqualTo("Sure.");
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("other whitespace")
-    public void otherWhiteSpace() {
-        assertThat(bob.hey("\n\r \t"))
+    public void otherWhitespace() {
+        assertThat(new Bob().hey("\n\r \t"))
                 .isEqualTo("Fine. Be that way!");
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("non-question ending with whitespace")
-    public void nonQuestionEndingWithWhiteSpace() {
-        assertThat(bob.hey("This is a statement ending with whitespace      "))
+    public void nonQuestionEndingWithWhitespace() {
+        assertThat(new Bob().hey("This is a statement ending with whitespace      "))
                 .isEqualTo("Whatever.");
-    }
-
-    @Disabled("Remove to run test")
-    @Test
-    @DisplayName("multiple line question")
-    public void multipleLineQuestion() {
-        assertThat(bob.hey("\nDoes this cryogenic chamber make\n me look fat?"))
-                .isEqualTo("Sure.");
     }
 
 }

@@ -12,58 +12,60 @@ public class ReactTest {
 
     @Test
     @DisplayName("input cells have a value")
-    public void testInputCellHasValue() {
+    public void inputCellsHaveAValue() {
         var input = React.inputCell(10);
 
         assertThat(input.getValue()).isEqualTo(10);
     }
 
-    @Disabled("Remove to run")
+    @Disabled("Remove to run test")
     @Test
     @DisplayName("an input cell's value can be set")
-    public void testInputCellValueCanBeSet() {
+    public void anInputCellSValueCanBeSet() {
         var input = React.inputCell(4);
+
         input.setValue(20);
 
         assertThat(input.getValue()).isEqualTo(20);
     }
 
-    @Disabled("Remove to run")
+    @Disabled("Remove to run test")
     @Test
     @DisplayName("compute cells calculate initial value")
-    public void testComputeCellCalculateInitialValue() {
+    public void computeCellsCalculateInitialValue() {
         var input = React.inputCell(1);
         var output = React.computeCell(list -> list.get(0) + 1, List.of(input));
 
         assertThat(output.getValue()).isEqualTo(2);
     }
 
-    @Disabled("Remove to run")
+    @Disabled("Remove to run test")
     @Test
     @DisplayName("compute cells take inputs in the right order")
-    public void testComputeCellsInTheRightOrder() {
-        var first = React.inputCell(1);
-        var second = React.inputCell(2);
-        var output = React.computeCell(list -> list.get(0) + list.get(1) * 10, List.of(first, second));
+    public void computeCellsTakeInputsInTheRightOrder() {
+        var one = React.inputCell(1);
+        var two = React.inputCell(2);
+        var output = React.computeCell(list -> list.get(0) + list.get(1) * 10, List.of(one, two));
 
         assertThat(output.getValue()).isEqualTo(21);
     }
 
-    @Disabled("Remove to run")
+    @Disabled("Remove to run test")
     @Test
     @DisplayName("compute cells update value when dependencies are changed")
-    public void testComputeCellsUpdateValueWhenDependenciesAreChanged() {
+    public void computeCellsUpdateValueWhenDependenciesAreChanged() {
         var input = React.inputCell(1);
         var output = React.computeCell(list -> list.get(0) + 1, List.of(input));
 
         input.setValue(3);
+
         assertThat(output.getValue()).isEqualTo(4);
     }
 
-    @Disabled("Remove to run")
+    @Disabled("Remove to run test")
     @Test
     @DisplayName("compute cells can depend on other compute cells")
-    public void testComputeCellsCanDependOnOtherComputeCells() {
+    public void computeCellsCanDependOnOtherComputeCells() {
         var input = React.inputCell(1);
         var timesTwo = React.computeCell(list -> list.get(0) * 2, List.of(input));
         var timesThirty = React.computeCell(list -> list.get(0) * 30, List.of(input));
@@ -72,13 +74,14 @@ public class ReactTest {
         assertThat(output.getValue()).isEqualTo(32);
 
         input.setValue(3);
+
         assertThat(output.getValue()).isEqualTo(96);
     }
 
-    @Disabled("Remove to run")
+    @Disabled("Remove to run test")
     @Test
     @DisplayName("compute cells fire callbacks")
-    public void testComputeCellsFireCallbacks() {
+    public void computeCellsFireCallbacks() {
         var input = React.inputCell(1);
         var output = React.computeCell(list -> list.get(0) + 1, List.of(input));
 
@@ -89,10 +92,10 @@ public class ReactTest {
         assertThat(values).containsExactly(4);
     }
 
-    @Disabled("Remove to run")
+    @Disabled("Remove to run test")
     @Test
     @DisplayName("callback cells only fire on change")
-    public void testCallbacksOnlyFireOnChange() {
+    public void callbackCellsOnlyFireOnChange() {
         var input = React.inputCell(1);
         var output = React.computeCell(list -> list.get(0) < 3 ? 111 : 222, List.of(input));
 
@@ -106,10 +109,10 @@ public class ReactTest {
         assertThat(values).containsExactly(222);
     }
 
-    @Disabled("Remove to run")
+    @Disabled("Remove to run test")
     @Test
     @DisplayName("callbacks do not report already reported values")
-    public void testCallbacksDoNotReportAlreadyReportedValues() {
+    public void callbacksDoNotReportAlreadyReportedValues() {
         var input = React.inputCell(1);
         var output = React.computeCell(list -> list.get(0) + 1, List.of(input));
 
@@ -124,10 +127,10 @@ public class ReactTest {
         assertThat(values).containsExactly(4);
     }
 
-    @Disabled("Remove to run")
+    @Disabled("Remove to run test")
     @Test
     @DisplayName("callbacks can fire from multiple cells")
-    public void testCallbacksCanFireFromMultipleCells() {
+    public void callbacksCanFireFromMultipleCells() {
         var input = React.inputCell(1);
         var plusOne = React.computeCell(list -> list.get(0) + 1, List.of(input));
         var minusOne = React.computeCell(list -> list.get(0) - 1, List.of(input));
@@ -143,10 +146,10 @@ public class ReactTest {
         assertThat(values2).containsExactly(9);
     }
 
-    @Disabled("Remove to run")
+    @Disabled("Remove to run test")
     @Test
     @DisplayName("callbacks can be added and removed")
-    public void testCallbacksCanBeAddedAndRemoved() {
+    public void callbacksCanBeAddedAndRemoved() {
         var input = React.inputCell(11);
         var output = React.computeCell(list -> list.get(0) + 1, List.of(input));
 
@@ -160,7 +163,6 @@ public class ReactTest {
         input.setValue(31);
         assertThat(values1).containsExactly(32);
         assertThat(values2).containsExactly(32);
-
         values1.clear();
         values2.clear();
 
@@ -170,16 +172,15 @@ public class ReactTest {
         output.addCallback(values3::add);
 
         input.setValue(41);
-
-        assertThat(values1).isEmpty();
         assertThat(values2).containsExactly(42);
         assertThat(values3).containsExactly(42);
+        assertThat(values1).isEmpty();
     }
 
-    @Disabled("Remove to run")
+    @Disabled("Remove to run test")
     @Test
     @DisplayName("removing a callback multiple times doesn't interfere with other callbacks")
-    public void testRemovingACallbackMultipleTimesDoesntInterfereWithOtherCallbacks() {
+    public void removingACallbackMultipleTimesDoesnTInterfereWithOtherCallbacks() {
         var input = React.inputCell(1);
         var output = React.computeCell(list -> list.get(0) + 1, List.of(input));
 
@@ -188,22 +189,23 @@ public class ReactTest {
         output.addCallback(callback1);
 
         var values2 = new ArrayList<Integer>();
-        Consumer<Integer> callback2 = values2::add;
-        output.addCallback(callback2);
+        output.addCallback(values2::add);
 
         output.removeCallback(callback1);
+
+        output.removeCallback(callback1);
+
         output.removeCallback(callback1);
 
         input.setValue(2);
         assertThat(values2).containsExactly(3);
-
         assertThat(values1).isEmpty();
     }
 
-    @Disabled("Remove to run")
+    @Disabled("Remove to run test")
     @Test
     @DisplayName("callbacks should only be called once even if multiple dependencies change")
-    public void testCallbacksShouldOnlyBeCalledOnceEvenIfMultipleDependenciesChange() {
+    public void callbacksShouldOnlyBeCalledOnceEvenIfMultipleDependenciesChange() {
         var input = React.inputCell(1);
         var plusOne = React.computeCell(list -> list.get(0) + 1, List.of(input));
         var minusOne1 = React.computeCell(list -> list.get(0) - 1, List.of(input));
@@ -217,10 +219,10 @@ public class ReactTest {
         assertThat(values).containsExactly(10);
     }
 
-    @Disabled("Remove to run")
+    @Disabled("Remove to run test")
     @Test
     @DisplayName("callbacks should not be called if dependencies change but output value doesn't change")
-    public void testCallbacksShouldNotBeCalledIfDependenciesChangeButOutputValueDoesntChange() {
+    public void callbacksShouldNotBeCalledIfDependenciesChangeButOutputValueDoesn() {
         var input = React.inputCell(1);
         var plusOne = React.computeCell(list -> list.get(0) + 1, List.of(input));
         var minusOne = React.computeCell(list -> list.get(0) - 1, List.of(input));
@@ -241,4 +243,5 @@ public class ReactTest {
         input.setValue(5);
         assertThat(values).isEmpty();
     }
+
 }

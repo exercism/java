@@ -2,9 +2,8 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import java.awt.*;
-import java.util.HashMap;
-import java.util.HashSet;
+import java.awt.Point;
+import java.util.Map;
 import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -12,72 +11,71 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 
 public class GoCountingTest {
 
-    String board5x5 = "  B  \n" +
-            " B B \n" +
-            "B W B\n" +
-            " W W \n" +
-            "  W  ";
-
     @Test
     @DisplayName("Black corner territory on 5x5 board")
-    public void blackCorner5x5BoardTest() {
-        GoCounting gocounting = new GoCounting(board5x5);
-
-        Set<Point> territory = new HashSet<>();
-        territory.add(new Point(0, 0));
-        territory.add(new Point(0, 1));
-        territory.add(new Point(1, 0));
-
+    public void blackCornerTerritoryOn5x5Board() {
+        GoCounting gocounting = new GoCounting(
+                "  B  \n" +
+                " B B \n" +
+                "B W B\n" +
+                " W W \n" +
+                "  W  \n");
         assertThat(gocounting.getTerritoryOwner(0, 1)).isEqualTo(Player.BLACK);
-        assertThat(gocounting.getTerritory(0, 1)).isEqualTo(territory);
+        assertThat(gocounting.getTerritory(0, 1)).isEqualTo(Set.of(new Point(0, 0), new Point(0, 1), new Point(1, 0)));
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("White center territory on 5x5 board")
-    public void whiteCenter5x5BoardTest() {
-        GoCounting gocounting = new GoCounting(board5x5);
-
-        Set<Point> territory = new HashSet<>();
-        territory.add(new Point(2, 3));
-
+    public void whiteCenterTerritoryOn5x5Board() {
+        GoCounting gocounting = new GoCounting(
+                "  B  \n" +
+                " B B \n" +
+                "B W B\n" +
+                " W W \n" +
+                "  W  \n");
         assertThat(gocounting.getTerritoryOwner(2, 3)).isEqualTo(Player.WHITE);
-        assertThat(gocounting.getTerritory(2, 3)).isEqualTo(territory);
+        assertThat(gocounting.getTerritory(2, 3)).isEqualTo(Set.of(new Point(2, 3)));
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Open corner territory on 5x5 board")
-    public void openCorner5x5BoardTest() {
-        GoCounting gocounting = new GoCounting(board5x5);
-
-        Set<Point> territory = new HashSet<>();
-        territory.add(new Point(0, 3));
-        territory.add(new Point(0, 4));
-        territory.add(new Point(1, 4));
-
+    public void openCornerTerritoryOn5x5Board() {
+        GoCounting gocounting = new GoCounting(
+                "  B  \n" +
+                " B B \n" +
+                "B W B\n" +
+                " W W \n" +
+                "  W  \n");
         assertThat(gocounting.getTerritoryOwner(1, 4)).isEqualTo(Player.NONE);
-        assertThat(gocounting.getTerritory(1, 4)).isEqualTo(territory);
+        assertThat(gocounting.getTerritory(1, 4)).isEqualTo(Set.of(new Point(0, 3), new Point(0, 4), new Point(1, 4)));
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("A stone and not a territory on 5x5 board")
-    public void stoneNotTerritory5x5Board() {
-        GoCounting gocounting = new GoCounting(board5x5);
-
-        Set<Point> territory = new HashSet<>();
-
+    public void aStoneAndNotATerritoryOn5x5Board() {
+        GoCounting gocounting = new GoCounting(
+                "  B  \n" +
+                " B B \n" +
+                "B W B\n" +
+                " W W \n" +
+                "  W  \n");
         assertThat(gocounting.getTerritoryOwner(1, 1)).isEqualTo(Player.NONE);
-        assertThat(gocounting.getTerritory(1, 1)).isEqualTo(territory);
+        assertThat(gocounting.getTerritory(1, 1)).isEqualTo(Set.of());
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Invalid because X is too low for 5x5 board")
-    public void invalidXTooLow5x5Board() {
-        GoCounting gocounting = new GoCounting(board5x5);
-
+    public void invalidBecauseXIsTooLowFor5x5Board() {
+        GoCounting gocounting = new GoCounting(
+                "  B  \n" +
+                " B B \n" +
+                "B W B\n" +
+                " W W \n" +
+                "  W  \n");
         assertThatExceptionOfType(IllegalArgumentException.class)
                 .isThrownBy(() -> gocounting.getTerritory(-1, 1))
                 .withMessage("Invalid coordinate");
@@ -86,9 +84,13 @@ public class GoCountingTest {
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Invalid because X is too high for 5x5 board")
-    public void invalidXTooHigh5x5Board() {
-        GoCounting gocounting = new GoCounting(board5x5);
-
+    public void invalidBecauseXIsTooHighFor5x5Board() {
+        GoCounting gocounting = new GoCounting(
+                "  B  \n" +
+                " B B \n" +
+                "B W B\n" +
+                " W W \n" +
+                "  W  \n");
         assertThatExceptionOfType(IllegalArgumentException.class)
                 .isThrownBy(() -> gocounting.getTerritory(5, 1))
                 .withMessage("Invalid coordinate");
@@ -97,9 +99,13 @@ public class GoCountingTest {
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Invalid because Y is too low for 5x5 board")
-    public void invalidYTooLow5x5Board() {
-        GoCounting gocounting = new GoCounting(board5x5);
-
+    public void invalidBecauseYIsTooLowFor5x5Board() {
+        GoCounting gocounting = new GoCounting(
+                "  B  \n" +
+                " B B \n" +
+                "B W B\n" +
+                " W W \n" +
+                "  W  \n");
         assertThatExceptionOfType(IllegalArgumentException.class)
                 .isThrownBy(() -> gocounting.getTerritory(1, -1))
                 .withMessage("Invalid coordinate");
@@ -108,9 +114,13 @@ public class GoCountingTest {
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Invalid because Y is too high for 5x5 board")
-    public void invalidYTooHigh5x5Board() {
-        GoCounting gocounting = new GoCounting(board5x5);
-
+    public void invalidBecauseYIsTooHighFor5x5Board() {
+        GoCounting gocounting = new GoCounting(
+                "  B  \n" +
+                " B B \n" +
+                "B W B\n" +
+                " W W \n" +
+                "  W  \n");
         assertThatExceptionOfType(IllegalArgumentException.class)
                 .isThrownBy(() -> gocounting.getTerritory(1, 5))
                 .withMessage("Invalid coordinate");
@@ -119,63 +129,51 @@ public class GoCountingTest {
     @Disabled("Remove to run test")
     @Test
     @DisplayName("One territory is the whole board")
-    public void oneTerritoryIsWholeBoardTest() {
+    public void oneTerritoryIsTheWholeBoard() {
         GoCounting gocounting = new GoCounting(" ");
-
-        HashMap<Player, Set<Point>> territories = new HashMap<>();
-        Set<Point> blackTerritory = new HashSet<>();
-        Set<Point> whiteTerritory = new HashSet<>();
-        Set<Point> noneTerritory = new HashSet<>();
-        noneTerritory.add(new Point(0, 0));
-
-        territories.put(Player.BLACK, blackTerritory);
-        territories.put(Player.WHITE, whiteTerritory);
-        territories.put(Player.NONE, noneTerritory);
-
-        assertThat(gocounting.getTerritories()).isEqualTo(territories);
+        Set<Point> territoryBlack = Set.of();
+        Set<Point> territoryWhite = Set.of();
+        Set<Point> territoryNone = Set.of(new Point(0, 0));
+        Map<Player, Set<Point>> expected = Map.of(
+                Player.BLACK, territoryBlack,
+                Player.WHITE, territoryWhite,
+                Player.NONE, territoryNone
+        );
+        assertThat(gocounting.getTerritories()).isEqualTo(expected);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Two territory rectangular board")
-    public void twoTerritoryRectangularBoardTest() {
-        GoCounting gocounting = new GoCounting(" BW \n BW ");
-
-        Set<Point> blackTerritory = new HashSet<>();
-        blackTerritory.add(new Point(0, 0));
-        blackTerritory.add(new Point(0, 1));
-
-        Set<Point> whiteTerritory = new HashSet<>();
-        whiteTerritory.add(new Point(3, 0));
-        whiteTerritory.add(new Point(3, 1));
-
-        Set<Point> noneTerritory = new HashSet<>();
-
-        HashMap<Player, Set<Point>> territories = new HashMap<>();
-        territories.put(Player.BLACK, blackTerritory);
-        territories.put(Player.WHITE, whiteTerritory);
-        territories.put(Player.NONE, noneTerritory);
-
-        assertThat(gocounting.getTerritories()).isEqualTo(territories);
+    public void twoTerritoryRectangularBoard() {
+        GoCounting gocounting = new GoCounting(
+                " BW \n" +
+                " BW \n");
+        Set<Point> territoryBlack = Set.of(new Point(0, 0), new Point(0, 1));
+        Set<Point> territoryWhite = Set.of(new Point(3, 0), new Point(3, 1));
+        Set<Point> territoryNone = Set.of();
+        Map<Player, Set<Point>> expected = Map.of(
+                Player.BLACK, territoryBlack,
+                Player.WHITE, territoryWhite,
+                Player.NONE, territoryNone
+        );
+        assertThat(gocounting.getTerritories()).isEqualTo(expected);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Two region rectangular board")
-    public void twoRegionRectangularBoardTest() {
+    public void twoRegionRectangularBoard() {
         GoCounting gocounting = new GoCounting(" B ");
-
-        HashMap<Player, Set<Point>> territories = new HashMap<>();
-        Set<Point> blackTerritory = new HashSet<>();
-        blackTerritory.add(new Point(0, 0));
-        blackTerritory.add(new Point(2, 0));
-        Set<Point> whiteTerritory = new HashSet<>();
-        Set<Point> noneTerritory = new HashSet<>();
-
-        territories.put(Player.BLACK, blackTerritory);
-        territories.put(Player.WHITE, whiteTerritory);
-        territories.put(Player.NONE, noneTerritory);
-
-        assertThat(gocounting.getTerritories()).isEqualTo(territories);
+        Set<Point> territoryBlack = Set.of(new Point(0, 0), new Point(2, 0));
+        Set<Point> territoryWhite = Set.of();
+        Set<Point> territoryNone = Set.of();
+        Map<Player, Set<Point>> expected = Map.of(
+                Player.BLACK, territoryBlack,
+                Player.WHITE, territoryWhite,
+                Player.NONE, territoryNone
+        );
+        assertThat(gocounting.getTerritories()).isEqualTo(expected);
     }
+
 }

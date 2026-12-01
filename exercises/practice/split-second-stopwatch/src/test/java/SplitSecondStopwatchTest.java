@@ -6,6 +6,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 
 public class SplitSecondStopwatchTest {
+
     @Test
     @DisplayName("new stopwatch starts in ready state")
     public void newStopwatchStartsInReadyState() {
@@ -16,7 +17,7 @@ public class SplitSecondStopwatchTest {
     @Disabled("Remove to run test")
     @Test
     @DisplayName("new stopwatch's current lap has no elapsed time")
-    public void newStopwatchCurrentLapHasNoElapsedTime() {
+    public void newStopwatchSCurrentLapHasNoElapsedTime() {
         SplitSecondStopwatch stopwatch = new SplitSecondStopwatch();
         assertThat(stopwatch.currentLap()).isEqualTo("00:00:00");
     }
@@ -24,7 +25,7 @@ public class SplitSecondStopwatchTest {
     @Disabled("Remove to run test")
     @Test
     @DisplayName("new stopwatch's total has no elapsed time")
-    public void newStopwatchTotalHasNoElapsedTime() {
+    public void newStopwatchSTotalHasNoElapsedTime() {
         SplitSecondStopwatch stopwatch = new SplitSecondStopwatch();
         assertThat(stopwatch.total()).isEqualTo("00:00:00");
     }
@@ -336,4 +337,5 @@ public class SplitSecondStopwatchTest {
         stopwatch.lap();
         assertThat(stopwatch.previousLaps()).containsExactly("01:23:45", "04:01:40", "08:43:05");
     }
+
 }

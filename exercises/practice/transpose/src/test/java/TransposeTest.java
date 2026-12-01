@@ -1,54 +1,50 @@
-import static org.assertj.core.api.Assertions.assertThat;
-
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.BeforeEach;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 public class TransposeTest {
-    private Transpose transpose;
-
-    @BeforeEach
-    public void setup() {
-        transpose = new Transpose();
-    }
 
     @Test
     @DisplayName("empty string")
     public void emptyString() {
-        assertThat(transpose.transpose("")).isEqualTo("");
+        Transpose transpose = new Transpose();
+        assertThat(transpose.transpose(""))
+                .isEqualTo("");
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("two characters in a row")
     public void twoCharactersInARow() {
+        Transpose transpose = new Transpose();
         assertThat(transpose.transpose("A1"))
-            .isEqualTo(
-                "A" +
-                "\n1");
+                .isEqualTo(
+                "A\n" +
+                "1");
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("two characters in a column")
     public void twoCharactersInAColumn() {
-        assertThat(
-            transpose.transpose(
+        Transpose transpose = new Transpose();
+        assertThat(transpose.transpose(
                 "A\n" +
                 "1"))
-            .isEqualTo("A1");
+                .isEqualTo("A1");
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("simple")
     public void simple() {
-        assertThat(
-            transpose.transpose(
+        Transpose transpose = new Transpose();
+        assertThat(transpose.transpose(
                 "ABC\n" +
                 "123"))
-            .isEqualTo(
+                .isEqualTo(
                 "A1\n" +
                 "B2\n" +
                 "C3");
@@ -58,8 +54,9 @@ public class TransposeTest {
     @Test
     @DisplayName("single line")
     public void singleLine() {
+        Transpose transpose = new Transpose();
         assertThat(transpose.transpose("Single line."))
-            .isEqualTo(
+                .isEqualTo(
                 "S\n" +
                 "i\n" +
                 "n\n" +
@@ -78,11 +75,11 @@ public class TransposeTest {
     @Test
     @DisplayName("first line longer than second line")
     public void firstLineLongerThanSecondLine() {
-        assertThat(
-            transpose.transpose(
+        Transpose transpose = new Transpose();
+        assertThat(transpose.transpose(
                 "The fourth line.\n" +
                 "The fifth line."))
-            .isEqualTo(
+                .isEqualTo(
                 "TT\n" +
                 "hh\n" +
                 "ee\n" +
@@ -105,11 +102,11 @@ public class TransposeTest {
     @Test
     @DisplayName("second line longer than first line")
     public void secondLineLongerThanFirstLine() {
-        assertThat(
-            transpose.transpose(
+        Transpose transpose = new Transpose();
+        assertThat(transpose.transpose(
                 "The first line.\n" +
                 "The second line."))
-            .isEqualTo(
+                .isEqualTo(
                 "TT\n" +
                 "hh\n" +
                 "ee\n" +
@@ -132,13 +129,13 @@ public class TransposeTest {
     @Test
     @DisplayName("mixed line length")
     public void mixedLineLength() {
-        assertThat(
-            transpose.transpose(
+        Transpose transpose = new Transpose();
+        assertThat(transpose.transpose(
                 "The longest line.\n" +
                 "A long line.\n" +
                 "A longer line.\n" +
                 "A line."))
-            .isEqualTo(
+                .isEqualTo(
                 "TAAA\n" +
                 "h   \n" +
                 "elll\n" +
@@ -162,14 +159,14 @@ public class TransposeTest {
     @Test
     @DisplayName("square")
     public void square() {
-        assertThat(
-            transpose.transpose(
+        Transpose transpose = new Transpose();
+        assertThat(transpose.transpose(
                 "HEART\n" +
                 "EMBER\n" +
                 "ABUSE\n" +
                 "RESIN\n" +
                 "TREND"))
-            .isEqualTo(
+                .isEqualTo(
                 "HEART\n" +
                 "EMBER\n" +
                 "ABUSE\n" +
@@ -181,13 +178,13 @@ public class TransposeTest {
     @Test
     @DisplayName("rectangle")
     public void rectangle() {
-        assertThat(
-            transpose.transpose(
+        Transpose transpose = new Transpose();
+        assertThat(transpose.transpose(
                 "FRACTURE\n" +
                 "OUTLINED\n" +
                 "BLOOMING\n" +
                 "SEPTETTE"))
-            .isEqualTo(
+                .isEqualTo(
                 "FOBS\n" +
                 "RULE\n" +
                 "ATOP\n" +
@@ -202,15 +199,15 @@ public class TransposeTest {
     @Test
     @DisplayName("triangle")
     public void triangle() {
-        assertThat(
-            transpose.transpose(
+        Transpose transpose = new Transpose();
+        assertThat(transpose.transpose(
                 "T\n" +
                 "EE\n" +
                 "AAA\n" +
                 "SSSS\n" +
                 "EEEEE\n" +
                 "RRRRRR"))
-            .isEqualTo(
+                .isEqualTo(
                 "TEASER\n" +
                 " EASER\n" +
                 "  ASER\n" +
@@ -218,20 +215,20 @@ public class TransposeTest {
                 "    ER\n" +
                 "     R");
     }
-    
+
     @Disabled("Remove to run test")
     @Test
     @DisplayName("jagged triangle")
     public void jaggedTriangle() {
-        assertThat(
-            transpose.transpose(
+        Transpose transpose = new Transpose();
+        assertThat(transpose.transpose(
                 "11\n" +
                 "2\n" +
                 "3333\n" +
                 "444\n" +
                 "555555\n" +
                 "66666"))
-            .isEqualTo(
+                .isEqualTo(
                 "123456\n" +
                 "1 3456\n" +
                 "  3456\n" +
@@ -239,4 +236,5 @@ public class TransposeTest {
                 "    56\n" +
                 "    5");
     }
+
 }

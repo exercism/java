@@ -2,8 +2,6 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
@@ -14,14 +12,13 @@ public class DominoesTest {
 
     @Test
     @DisplayName("empty input = empty output")
-    public void emtpyInputEmptyOutputTest() throws ChainNotFoundException {
+    public void emptyInputEmptyOutput() throws ChainNotFoundException {
         Dominoes dominoes = new Dominoes();
-
-        List<Domino> dominoesList = new ArrayList<>();
+        List<Domino> dominoesList = List.of();
 
         List<Domino> chain = dominoes.formChain(dominoesList);
+        assertValidChain(dominoesList, chain);
 
-        assertThat(chain).withFailMessage("The output list should be empty.").hasSize(0);
     }
 
     @Disabled("Remove to run test")
@@ -29,171 +26,201 @@ public class DominoesTest {
     @DisplayName("singleton input = singleton output")
     public void singletonInputSingletonOutput() throws ChainNotFoundException {
         Dominoes dominoes = new Dominoes();
-
-        Domino[] dominoesArray = {new Domino(1, 1)};
-        List<Domino> dominoesList = Arrays.asList(dominoesArray);
+        List<Domino> dominoesList = List.of(new Domino(1, 1));
 
         List<Domino> chain = dominoes.formChain(dominoesList);
-
         assertValidChain(dominoesList, chain);
+
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("singleton that can't be chained")
-    public void singletonCantBeChainedTest() {
+    public void singletonThatCanTBeChained() throws ChainNotFoundException {
         Dominoes dominoes = new Dominoes();
-
-        Domino[] dominoesArray = {new Domino(1, 2)};
-        List<Domino> dominoesList = Arrays.asList(dominoesArray);
+        List<Domino> dominoesList = List.of(new Domino(1, 2));
 
         assertThatExceptionOfType(ChainNotFoundException.class)
                 .isThrownBy(() -> dominoes.formChain(dominoesList))
                 .withMessage("No domino chain found.");
+
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("three elements")
-    public void threeElementsTest() throws ChainNotFoundException {
+    public void threeElements() throws ChainNotFoundException {
         Dominoes dominoes = new Dominoes();
-
-        Domino[] dominoesArray = {new Domino(1, 2), new Domino(3, 1), new Domino(2, 3)};
-        List<Domino> dominoesList = Arrays.asList(dominoesArray);
+        List<Domino> dominoesList = List.of(
+                new Domino(1, 2),
+                new Domino(3, 1),
+                new Domino(2, 3)
+        );
 
         List<Domino> chain = dominoes.formChain(dominoesList);
-
         assertValidChain(dominoesList, chain);
+
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("can reverse dominoes")
-    public void canReverseDominoesTest() throws ChainNotFoundException {
+    public void canReverseDominoes() throws ChainNotFoundException {
         Dominoes dominoes = new Dominoes();
-
-        Domino[] dominoesArray = {new Domino(1, 2), new Domino(1, 3), new Domino(2, 3)};
-        List<Domino> dominoesList = Arrays.asList(dominoesArray);
+        List<Domino> dominoesList = List.of(
+                new Domino(1, 2),
+                new Domino(1, 3),
+                new Domino(2, 3)
+        );
 
         List<Domino> chain = dominoes.formChain(dominoesList);
-
         assertValidChain(dominoesList, chain);
+
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("can't be chained")
-    public void cantBeChainedTest() {
+    public void canTBeChained() throws ChainNotFoundException {
         Dominoes dominoes = new Dominoes();
-
-        Domino[] dominoesArray = {new Domino(1, 2), new Domino(4, 1), new Domino(2, 3)};
-        List<Domino> dominoesList = Arrays.asList(dominoesArray);
+        List<Domino> dominoesList = List.of(
+                new Domino(1, 2),
+                new Domino(4, 1),
+                new Domino(2, 3)
+        );
 
         assertThatExceptionOfType(ChainNotFoundException.class)
                 .isThrownBy(() -> dominoes.formChain(dominoesList))
                 .withMessage("No domino chain found.");
+
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("disconnected - simple")
-    public void disconnectedSimpleTest() {
+    public void disconnectedSimple() throws ChainNotFoundException {
         Dominoes dominoes = new Dominoes();
-
-        Domino[] dominoesArray = {new Domino(1, 1), new Domino(2, 2)};
-        List<Domino> dominoesList = Arrays.asList(dominoesArray);
+        List<Domino> dominoesList = List.of(new Domino(1, 1), new Domino(2, 2));
 
         assertThatExceptionOfType(ChainNotFoundException.class)
                 .isThrownBy(() -> dominoes.formChain(dominoesList))
                 .withMessage("No domino chain found.");
+
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("disconnected - double loop")
-    public void disconnectedDoubleLoopTest() {
+    public void disconnectedDoubleLoop() throws ChainNotFoundException {
         Dominoes dominoes = new Dominoes();
-
-        Domino[] dominoesArray = {new Domino(1, 2), new Domino(2, 1), new Domino(3, 4), new Domino(4, 3)};
-        List<Domino> dominoesList = Arrays.asList(dominoesArray);
+        List<Domino> dominoesList = List.of(
+                new Domino(1, 2),
+                new Domino(2, 1),
+                new Domino(3, 4),
+                new Domino(4, 3)
+        );
 
         assertThatExceptionOfType(ChainNotFoundException.class)
                 .isThrownBy(() -> dominoes.formChain(dominoesList))
                 .withMessage("No domino chain found.");
+
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("disconnected - single isolated")
-    public void disconnectedSingleIsolatedTest() {
+    public void disconnectedSingleIsolated() throws ChainNotFoundException {
         Dominoes dominoes = new Dominoes();
-
-        Domino[] dominoesArray = {new Domino(1, 2), new Domino(2, 3), new Domino(3, 1), new Domino(4, 4)};
-        List<Domino> dominoesList = Arrays.asList(dominoesArray);
+        List<Domino> dominoesList = List.of(
+                new Domino(1, 2),
+                new Domino(2, 3),
+                new Domino(3, 1),
+                new Domino(4, 4)
+        );
 
         assertThatExceptionOfType(ChainNotFoundException.class)
                 .isThrownBy(() -> dominoes.formChain(dominoesList))
                 .withMessage("No domino chain found.");
+
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("need backtrack")
-    public void needBacktrackTest() throws ChainNotFoundException {
+    public void needBacktrack() throws ChainNotFoundException {
         Dominoes dominoes = new Dominoes();
-
-        Domino[] dominoesArray = {new Domino(1, 2), new Domino(2, 3), new Domino(3, 1), new Domino(2, 4),
-            new Domino(4, 2)};
-        List<Domino> dominoesList = Arrays.asList(dominoesArray);
+        List<Domino> dominoesList = List.of(
+                new Domino(1, 2),
+                new Domino(2, 3),
+                new Domino(3, 1),
+                new Domino(2, 4),
+                new Domino(2, 4)
+        );
 
         List<Domino> chain = dominoes.formChain(dominoesList);
-
         assertValidChain(dominoesList, chain);
+
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("separate loops")
-    public void separateLoopsTest() throws ChainNotFoundException {
+    public void separateLoops() throws ChainNotFoundException {
         Dominoes dominoes = new Dominoes();
-
-        Domino[] dominoesArray = {new Domino(1, 2), new Domino(2, 3), new Domino(3, 1),
-            new Domino(1, 1), new Domino(2, 2), new Domino(3, 3)};
-        List<Domino> dominoesList = Arrays.asList(dominoesArray);
+        List<Domino> dominoesList = List.of(
+                new Domino(1, 2),
+                new Domino(2, 3),
+                new Domino(3, 1),
+                new Domino(1, 1),
+                new Domino(2, 2),
+                new Domino(3, 3)
+        );
 
         List<Domino> chain = dominoes.formChain(dominoesList);
-
         assertValidChain(dominoesList, chain);
+
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("nine elements")
-    public void nineElementsTest() throws ChainNotFoundException {
+    public void nineElements() throws ChainNotFoundException {
         Dominoes dominoes = new Dominoes();
-        Domino[] dominoesArray = {new Domino(1, 2), new Domino(5, 3), new Domino(3, 1),
-            new Domino(1, 2), new Domino(2, 4), new Domino(1, 6),
-            new Domino(2, 3), new Domino(3, 4), new Domino(5, 6)};
-        List<Domino> dominoesList = Arrays.asList(dominoesArray);
+        List<Domino> dominoesList = List.of(
+                new Domino(1, 2),
+                new Domino(5, 3),
+                new Domino(3, 1),
+                new Domino(1, 2),
+                new Domino(2, 4),
+                new Domino(1, 6),
+                new Domino(2, 3),
+                new Domino(3, 4),
+                new Domino(5, 6)
+        );
 
         List<Domino> chain = dominoes.formChain(dominoesList);
-
         assertValidChain(dominoesList, chain);
+
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("separate three-domino loops")
-    public void separateThreeDominoLoopsTest() {
+    public void separateThreeDominoLoops() throws ChainNotFoundException {
         Dominoes dominoes = new Dominoes();
-
-        Domino[] dominoesArray = {new Domino(1, 2), new Domino(2, 3), new Domino(3, 1),
-            new Domino(4, 5), new Domino(5, 6), new Domino (6, 4)};
-        List<Domino> dominoesList = Arrays.asList(dominoesArray);
+        List<Domino> dominoesList = List.of(
+                new Domino(1, 2),
+                new Domino(2, 3),
+                new Domino(3, 1),
+                new Domino(4, 5),
+                new Domino(5, 6),
+                new Domino(6, 4)
+        );
 
         assertThatExceptionOfType(ChainNotFoundException.class)
                 .isThrownBy(() -> dominoes.formChain(dominoesList))
                 .withMessage("No domino chain found.");
+
     }
 
     private void assertValidChain(List<Domino> inputDominoes, List<Domino> outputDominoes) {
@@ -203,13 +230,16 @@ public class DominoesTest {
     }
 
     private void assertEndDominoesMatch(List<Domino> outputDominoes) {
+        if (outputDominoes.isEmpty()) {
+            return;
+        }
         int leftValueOfFirstDomino = outputDominoes.get(0).getLeft();
         int rightValueOfLastDomino = outputDominoes.get(outputDominoes.size() - 1).getRight();
         String errorMessage = "The left value of the first domino ("
-            + leftValueOfFirstDomino
-            + ") needs to match the right value of the last domino ("
-            + rightValueOfLastDomino
-            + ").";
+                + leftValueOfFirstDomino
+                + ") needs to match the right value of the last domino ("
+                + rightValueOfLastDomino
+                + ").";
 
         assertThat(leftValueOfFirstDomino).withFailMessage(errorMessage).isEqualTo(rightValueOfLastDomino);
     }
@@ -224,9 +254,9 @@ public class DominoesTest {
             int inputFrequency = Collections.frequency(inputDominoes, domino);
             int outputFrequency = Collections.frequency(outputDominoes, domino);
 
-            String frequencyErrorMessage = "The frequency of domino (" + domino.getLeft() + ", " +
-                domino.getRight() + ")" +
-                " in the input is (" + inputFrequency + "), but (" + outputFrequency + ") in the output.";
+            String frequencyErrorMessage = "The frequency of domino (" + domino.getLeft() + ", "
+                    + domino.getRight() + ")"
+                    + " in the input is (" + inputFrequency + "), but (" + outputFrequency + ") in the output.";
 
             assertThat(inputFrequency).withFailMessage(frequencyErrorMessage).isEqualTo(outputFrequency);
         }
@@ -234,17 +264,16 @@ public class DominoesTest {
 
     private void assertConsecutiveDominoes(List<Domino> dominoes) {
         for (int i = 0; i < dominoes.size() - 1; i++) {
-
             int rightValueOfIthDomino = dominoes.get(i).getRight();
             int leftValueOfNextDomino = dominoes.get(i + 1).getLeft();
             String errorMessage = "The right value of domino number " + i + " ("
-                + rightValueOfIthDomino
-                + ") needs to match the left value of domino number " + (i + 1) + " ("
-                + leftValueOfNextDomino
-                + ").";
+                    + rightValueOfIthDomino
+                    + ") needs to match the left value of domino number " + (i + 1) + " ("
+                    + leftValueOfNextDomino
+                    + ").";
 
             assertThat(dominoes.get(i).getRight()).withFailMessage(errorMessage)
-                .isEqualTo(dominoes.get(i + 1).getLeft());
+                    .isEqualTo(dominoes.get(i + 1).getLeft());
         }
     }
 }

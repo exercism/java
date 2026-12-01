@@ -6,58 +6,57 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 public class RailFenceCipherTest {
 
-    private RailFenceCipher railFenceCipher;
-
     @Test
-    @DisplayName("encode with two rails")
-    public void encodeWithTwoRails() {
-        railFenceCipher = new RailFenceCipher(2);
-        assertThat(railFenceCipher.getEncryptedData("XOXOXOXOXOXOXOXOXO"))
-            .isEqualTo("XXXXXXXXXOOOOOOOOO");
+    @DisplayName("encode -> encode with two rails")
+    public void encodeEncodeWithTwoRails() {
+        assertThat(new RailFenceCipher(2)
+                .getEncryptedData("XOXOXOXOXOXOXOXOXO"))
+                .isEqualTo("XXXXXXXXXOOOOOOOOO");
     }
 
     @Disabled("Remove to run test")
     @Test
-    @DisplayName("encode with three rails")
-    public void encodeWithThreeRails() {
-        railFenceCipher = new RailFenceCipher(3);
-        assertThat(railFenceCipher.getEncryptedData("WEAREDISCOVEREDFLEEATONCE"))
-            .isEqualTo("WECRLTEERDSOEEFEAOCAIVDEN");
+    @DisplayName("encode -> encode with three rails")
+    public void encodeEncodeWithThreeRails() {
+        assertThat(new RailFenceCipher(3)
+                .getEncryptedData("WEAREDISCOVEREDFLEEATONCE"))
+                .isEqualTo("WECRLTEERDSOEEFEAOCAIVDEN");
     }
 
     @Disabled("Remove to run test")
     @Test
-    @DisplayName("encode with ending in the middle")
-    public void encodeWithEndingInTheMiddle() {
-        railFenceCipher = new RailFenceCipher(4);
-        assertThat(railFenceCipher.getEncryptedData("EXERCISES"))
-            .isEqualTo("ESXIEECSR");
+    @DisplayName("encode -> encode with ending in the middle")
+    public void encodeEncodeWithEndingInTheMiddle() {
+        assertThat(new RailFenceCipher(4)
+                .getEncryptedData("EXERCISES"))
+                .isEqualTo("ESXIEECSR");
     }
 
     @Disabled("Remove to run test")
     @Test
-    @DisplayName("decode with three rails")
-    public void decodeWithThreeRails() {
-        railFenceCipher = new RailFenceCipher(3);
-        assertThat(railFenceCipher.getDecryptedData("TEITELHDVLSNHDTISEIIEA"))
-            .isEqualTo("THEDEVILISINTHEDETAILS");
+    @DisplayName("decode -> decode with three rails")
+    public void decodeDecodeWithThreeRails() {
+        assertThat(new RailFenceCipher(3)
+                .getDecryptedData("TEITELHDVLSNHDTISEIIEA"))
+                .isEqualTo("THEDEVILISINTHEDETAILS");
     }
 
     @Disabled("Remove to run test")
     @Test
-    @DisplayName("decode with five rails")
-    public void decodeWithFiveRails() {
-        railFenceCipher = new RailFenceCipher(5);
-        assertThat(railFenceCipher.getDecryptedData("EIEXMSMESAORIWSCE"))
-            .isEqualTo("EXERCISMISAWESOME");
+    @DisplayName("decode -> decode with five rails")
+    public void decodeDecodeWithFiveRails() {
+        assertThat(new RailFenceCipher(5)
+                .getDecryptedData("EIEXMSMESAORIWSCE"))
+                .isEqualTo("EXERCISMISAWESOME");
     }
 
     @Disabled("Remove to run test")
     @Test
-    @DisplayName("decode with six rails")
-    public void decodeWithSixRails() {
-        railFenceCipher = new RailFenceCipher(6);
-        assertThat(railFenceCipher.getDecryptedData("133714114238148966225439541018335470986172518171757571896261"))
-            .isEqualTo("112358132134558914423337761098715972584418167651094617711286");
+    @DisplayName("decode -> decode with six rails")
+    public void decodeDecodeWithSixRails() {
+        assertThat(new RailFenceCipher(6)
+                .getDecryptedData("133714114238148966225439541018335470986172518171757571896261"))
+                .isEqualTo("112358132134558914423337761098715972584418167651094617711286");
     }
+
 }

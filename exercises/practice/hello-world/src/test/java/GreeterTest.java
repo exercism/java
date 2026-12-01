@@ -7,8 +7,9 @@ public class GreeterTest {
 
     @Test
     @DisplayName("Say Hi!")
-    public void testThatGreeterReturnsTheCorrectGreeting() {
-        assertThat(new Greeter().getGreeting()).isEqualTo("Hello, World!");
+    public void sayHi() {
+        assertThat(new Greeter().getGreeting())
+                .isEqualTo("Hello, World!");
     }
 
 }

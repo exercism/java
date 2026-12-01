@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class AcronymTest {
-    
+
     @Test
     @DisplayName("basic")
     public void basic() {
@@ -32,7 +32,7 @@ public class AcronymTest {
     @Disabled("Remove to run test")
     @Test
     @DisplayName("all caps word")
-    public void nonAcronymAllCapsWord() {
+    public void allCapsWord() {
         assertThat(new Acronym("GNU Image Manipulation Program").get())
                 .isEqualTo("GIMP");
     }
@@ -49,7 +49,8 @@ public class AcronymTest {
     @Test
     @DisplayName("very long abbreviation")
     public void veryLongAbbreviation() {
-        assertThat(new Acronym("Rolling On The Floor Laughing So Hard That My Dogs Came Over And Licked Me").get())
+        assertThat(new Acronym("Rolling On The Floor Laughing So Hard That My Dogs Came Over And "
+                        + "Licked Me").get())
                 .isEqualTo("ROTFLSHTMDCOALM");
     }
 
@@ -76,6 +77,5 @@ public class AcronymTest {
         assertThat(new Acronym("The Road _Not_ Taken").get())
                 .isEqualTo("TRNT");
     }
-
 
 }
