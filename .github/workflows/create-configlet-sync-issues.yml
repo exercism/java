@@ -160,7 +160,7 @@ jobs:
             log_file=$(mktemp)
             sync_ok=true
 
-            if ! ./bin/configlet sync --tests --update --yes --exercise "$slug" >> "$log_file" 2>&1; then
+            if ! ./bin/configlet sync --tests=include --update --yes --exercise "$slug" >> "$log_file" 2>&1; then
               sync_ok=false
               printf "configlet sync failed for %s\n" "$slug"
             elif ! ./bin/generate-tests -e "$slug" >> "$log_file" 2>&1; then
