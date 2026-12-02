@@ -3,10 +3,11 @@ set -eo pipefail
 
 source "$(dirname "$0")/common.sh"
 
-# If any Gradle build file changed, run the full suite and exit
-check_gradle_changes \
+# If Gradle build files or many exercises changed, run the full suite and exit
+run_full_suite_if_needed \
   "cd exercises && ./gradlew check --exclude-task test --continue" \
-  "Gradle build files changed, running full lint suite..."
+  "Gradle build files changed, running full lint suite..." \
+  "Many exercises changed, running full lint suite..."
 
 if [ -z "$changed_exercises" ]; then
   echo "No relevant exercises changed, skipping linting."
