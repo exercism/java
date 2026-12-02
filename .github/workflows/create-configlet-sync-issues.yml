@@ -2,16 +2,17 @@ name: Create Configlet Sync Issues
 
 on:
   workflow_call:
-  workflow_dispatch: 
+  workflow_dispatch:
 
 permissions:
   issues: write
-  contents: read
+  contents: write
+  pull-requests: write
 
 jobs:
   create-sync-issues:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
 
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -20,6 +21,12 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad
+        with:
+          java-version: 25
+          distribution: "temurin"
 
       - name: Fetch configlet
         run: ./bin/fetch-configlet
@@ -43,11 +50,11 @@ jobs:
         id: parse
         if: steps.sync.outputs.exit_code != '0'
         shell: bash
+        env:
+          SYNC_OUTPUT: ${{ steps.sync.outputs.output }}
         run: |
-          output='${{ steps.sync.outputs.output }}'
-
           # Extract exercise slugs from lines like: [warn] dot-dsl: missing 19 test cases
-          mapfile -t exercises < <(printf "%s\n" "$output" | grep -oP '(?<=\[warn\] )[a-z][a-z0-9-]+(?=: missing \d+ test case)')
+          mapfile -t exercises < <(printf "%s\n" "$SYNC_OUTPUT" | grep -oP '(?<=\[warn\] )[a-z][a-z0-9-]+(?=: missing \d+ test case)')
 
           if [[ ${#exercises[@]} -eq 0 ]]; then
             printf "No exercises with missing tests found in output.\n"
@@ -79,7 +86,7 @@ jobs:
               elif [[ "$line" =~ ^\[warn\] && ! "$line" =~ missing ]]; then
                 current_slug=""
               fi
-            done <<< "$output"
+            done <<< "$SYNC_OUTPUT"
             printf "DETAILS_EOF\n"
           } >> "$GITHUB_OUTPUT"
 
@@ -102,20 +109,36 @@ jobs:
             printf "parent_number=%s\n" "$issue_data" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Create or update child issues per exercise
+      - name: Build test-generator
+        if: steps.sync.outputs.exit_code != '0' && steps.parse.outputs.exercises_json != '[]'
+        run: ./test-generator/gradlew -p test-generator installDist --quiet
+
+      - name: Sync tests per exercise (PR if passing, issue if failing)
         if: steps.sync.outputs.exit_code != '0' && steps.parse.outputs.exercises_json != '[]'
         shell: bash
         env:
           EXERCISES_JSON: ${{ steps.parse.outputs.exercises_json }}
           DETAILS: ${{ steps.parse.outputs.details }}
           PARENT_NUMBER: ${{ steps.find_parent.outputs.parent_number }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           repo="${{ github.repository }}"
+          base_branch="${DEFAULT_BRANCH:-main}"
+          base_sha="$(git rev-parse HEAD)"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           mapfile -t exercises < <(printf "%s\n" "$EXERCISES_JSON" | jq -r '.[]')
 
           for slug in "${exercises[@]}"; do
-            child_title="[configlet] ${slug}: missing test cases"
+            printf "\n========================================\n"
+            printf "Processing exercise: %s\n" "$slug"
+            printf "========================================\n"
+
+            branch_name="sync-tests/${slug}"
+            git checkout -f -B "$branch_name" "$base_sha"
+            git clean -fd exercises/practice
 
             # Collect missing tests for this exercise
             missing_tests=""
@@ -127,50 +150,148 @@ jobs:
             parent_ref=""
             [[ -n "$PARENT_NUMBER" ]] && parent_ref="Part of #${PARENT_NUMBER}."
 
-            # Write body to a temp file to avoid quoting / indentation issues
-            body_file=$(mktemp)
-            cat > "$body_file" << ISSUE_BODY_EOF
-          ## Missing test cases for \`${slug}\`
-          
-          ${parent_ref}
-          
-          The following test cases from [problem-specifications](https://github.com/exercism/problem-specifications/tree/main/exercises/${slug}) are not yet implemented in this track:
-          
-          ${missing_tests}
-          ### How to help
-          
-          For detailed instructions on how to fetch configlet and update the tests, please see the **"How to do this task"** section in the main tracking issue:
-          👉 **[Read the instructions here](${{ github.server_url }}/${{ github.repository }}/issues/${PARENT_NUMBER:-"none"})**
-          
-          _This issue is managed automatically by the [Create Configlet Sync Issues](${{ github.server_url }}/${{ github.repository }}/actions/workflows/create-configlet-sync-issues.yml) workflow._
-          ISSUE_BODY_EOF
-
-            # Check for an existing open child issue
-            existing=$(gh issue list \
+            child_title="[configlet] ${slug}: missing test cases"
+            existing_issue=$(gh issue list \
               --repo "$repo" \
               --search "is:issue is:open in:title \"${child_title}\"" \
               --json number \
               --jq '.[0].number // empty')
 
-            if [[ -z "$existing" ]]; then
-              printf "Creating child issue for: %s\n" "$slug"
-              issue_url=$(gh issue create \
-                --repo "$repo" \
-                --title "$child_title" \
-                --body-file "$body_file" \
-                --label "x:knowledge/elementary,x:module/practice-exercise")
-              new_number=$(basename "$issue_url")
-              printf "Created #%s for %s\n" "$new_number" "$slug"
-            else
-              printf "Updating existing child issue #%s for: %s\n" "$existing" "$slug"
-              gh issue edit "$existing" \
-                --repo "$repo" \
-                --body-file "$body_file"
+            log_file=$(mktemp)
+            sync_ok=true
+
+            if ! ./bin/configlet sync --tests --update --yes --exercise "$slug" >> "$log_file" 2>&1; then
+              sync_ok=false
+              printf "configlet sync failed for %s\n" "$slug"
+            elif ! ./bin/generate-tests -e "$slug" >> "$log_file" 2>&1; then
+              sync_ok=false
+              printf "generate-tests failed for %s\n" "$slug"
+            elif ! ./exercises/gradlew -p exercises ":practice:${slug}:check" ":practice:${slug}:compileStarterTestJava" >> "$log_file" 2>&1; then
+              sync_ok=false
+              printf "Gradle verification failed for %s\n" "$slug"
             fi
 
-            rm -f "$body_file"
+            if [[ "$sync_ok" == "true" && -n "$(git status --porcelain "exercises/practice/${slug}")" ]]; then
+              git add "exercises/practice/${slug}"
+              git commit -m "🤖 ${slug}: sync missing test cases"
+
+              needs_push=true
+              if git ls-remote --exit-code --heads origin "$branch_name" >/dev/null 2>&1; then
+                git fetch origin "$branch_name" --depth=1
+                if [[ "$(git rev-parse 'HEAD^{tree}')" == "$(git rev-parse 'FETCH_HEAD^{tree}')" ]]; then
+                  needs_push=false
+                fi
+              fi
+
+              if [[ "$needs_push" == "true" ]]; then
+                git push --force origin "$branch_name"
+              else
+                printf "Remote branch %s is already up to date.\n" "$branch_name"
+              fi
+
+              closes_ref=""
+              [[ -n "$existing_issue" ]] && closes_ref="Closes #${existing_issue}."
+
+              body_file=$(mktemp)
+              cat > "$body_file" << PR_BODY_EOF
+          ## Sync test cases for \`${slug}\`
+
+          ${parent_ref}
+          ${closes_ref}
+
+          This PR was generated automatically by syncing \`.meta/tests.toml\`, regenerating tests with \`./bin/generate-tests -e ${slug}\`, and verifying \`:practice:${slug}:check\` and \`:practice:${slug}:compileStarterTestJava\`.
+
+          ### Synced test cases
+
+          ${missing_tests}
+          _This PR is managed automatically by the [Create Configlet Sync Issues](${{ github.server_url }}/${{ github.repository }}/actions/workflows/create-configlet-sync-issues.yml) workflow._
+          PR_BODY_EOF
+
+              pr_title="[configlet] ${slug}: sync missing test cases"
+              existing_pr=$(gh pr list \
+                --repo "$repo" \
+                --head "$branch_name" \
+                --state open \
+                --json number \
+                --jq '.[0].number // empty')
+
+              if [[ -z "$existing_pr" ]]; then
+                printf "Creating PR for: %s\n" "$slug"
+                pr_url=$(gh pr create \
+                  --repo "$repo" \
+                  --base "$base_branch" \
+                  --head "$branch_name" \
+                  --title "$pr_title" \
+                  --body-file "$body_file" \
+                  --label "x:module/practice-exercise")
+                printf "Created PR %s for %s\n" "$pr_url" "$slug"
+              else
+                printf "Updating existing PR #%s for: %s\n" "$existing_pr" "$slug"
+                gh pr edit "$existing_pr" \
+                  --repo "$repo" \
+                  --body-file "$body_file"
+              fi
+
+              rm -f "$body_file"
+            elif [[ "$sync_ok" == "true" ]]; then
+              printf "No file changes produced for %s after sync; skipping PR.\n" "$slug"
+            else
+              printf "Auto-sync verification failed for %s; creating/updating child issue.\n" "$slug"
+              failure_tail=$(tail -n 60 "$log_file")
+
+              body_file=$(mktemp)
+              cat > "$body_file" << ISSUE_BODY_EOF
+          ## Missing test cases for \`${slug}\`
+
+          ${parent_ref}
+
+          The following test cases from [problem-specifications](https://github.com/exercism/problem-specifications/tree/main/exercises/${slug}) are not yet implemented in this track:
+
+          ${missing_tests}
+          > [!WARNING]
+          > Automated test sync/generation failed verification for \`${slug}\` (\`:practice:${slug}:check\` / \`:practice:${slug}:compileStarterTestJava\`), so no automated PR was opened.
+
+          <details>
+          <summary>Failure output (last 60 lines)</summary>
+
+          \`\`\`
+          ${failure_tail}
+          \`\`\`
+
+          </details>
+
+          ### How to help
+
+          For detailed instructions on how to fetch configlet and update the tests, please see the **"How to do this task"** section in the main tracking issue:
+          👉 **[Read the instructions here](${{ github.server_url }}/${{ github.repository }}/issues/${PARENT_NUMBER:-none})**
+
+          _This issue is managed automatically by the [Create Configlet Sync Issues](${{ github.server_url }}/${{ github.repository }}/actions/workflows/create-configlet-sync-issues.yml) workflow._
+          ISSUE_BODY_EOF
+
+              if [[ -z "$existing_issue" ]]; then
+                printf "Creating child issue for: %s\n" "$slug"
+                issue_url=$(gh issue create \
+                  --repo "$repo" \
+                  --title "$child_title" \
+                  --body-file "$body_file" \
+                  --label "x:knowledge/elementary,x:module/practice-exercise")
+                new_number=$(basename "$issue_url")
+                printf "Created #%s for %s\n" "$new_number" "$slug"
+              else
+                printf "Updating existing child issue #%s for: %s\n" "$existing_issue" "$slug"
+                gh issue edit "$existing_issue" \
+                  --repo "$repo" \
+                  --body-file "$body_file"
+              fi
+
+              rm -f "$body_file"
+            fi
+
+            rm -f "$log_file"
+            git checkout -f "$base_sha"
+            git clean -fd exercises/practice
           done
 
       - name: All tests synced — nothing to do
         if: steps.sync.outputs.exit_code == '0'
-        run: printf "✅ All exercises are fully synced. No child issues needed.\n"
+        run: printf "✅ All exercises are fully synced. No PRs or child issues needed.\n"
