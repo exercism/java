@@ -109,7 +109,7 @@ public class TestGeneratorApp implements Callable<Integer> {
             return 1;
         }
 
-        System.out.printf("🚀 Running Exercism Java Test Generator for %d exercise(s)...%n%n", targets.size());
+        System.out.printf("Running Exercism Java Test Generator for %d exercise(s)...%n%n", targets.size());
 
         int defaultTemplateCount = 0;
         int customTemplateCount = 0;
@@ -119,7 +119,7 @@ public class TestGeneratorApp implements Callable<Integer> {
         for (String slug : targets) {
             Path exerciseDir = practiceDir.resolve(slug);
             if (!Files.isDirectory(exerciseDir)) {
-                System.err.printf("❌ Exercise '%s' not found at %s%n", slug, exerciseDir);
+                System.err.printf("[FAIL] Exercise '%s' not found at %s%n", slug, exerciseDir);
                 failureCount++;
                 continue;
             }
@@ -128,7 +128,7 @@ public class TestGeneratorApp implements Callable<Integer> {
 
             try {
                 if (!audit) {
-                    System.out.printf("🔄 Processing '%s'...", slug);
+                    System.out.printf("Processing '%s'... ", slug);
                 }
                 ExerciseTestGenerator.GenerationResult result = generator.generate(exerciseDir);
 
@@ -137,7 +137,7 @@ public class TestGeneratorApp implements Callable<Integer> {
                     if (audit) {
                         System.out.printf("  [SKIP] %-28s (all test cases excluded in tests.toml)%n", slug);
                     } else {
-                        System.out.printf(" ⚠️ Skipped '%s': all test cases excluded in tests.toml%n", slug);
+                        System.out.printf("[SKIP] all test cases excluded in tests.toml%n");
                     }
                     continue;
                 }
@@ -152,14 +152,14 @@ public class TestGeneratorApp implements Callable<Integer> {
                     String templateType = hasCustomTemplate ? "custom template" : "default template";
                     System.out.printf("  [OK] %-30s (%2d cases, %s)%n", slug, result.includedCasesCount(), templateType);
                 } else if (dryRun) {
-                    System.out.printf(" [DRY RUN - %d tests included, %d excluded]%n",
+                    System.out.printf("[DRY RUN - %d tests included, %d excluded]%n",
                         result.includedCasesCount(), result.excludedCasesCount());
                     System.out.println("----------------------------------------");
                     System.out.println(result.content());
                     System.out.println("----------------------------------------");
                 } else {
                     result.writeToFile();
-                    System.out.printf(" ✅ Generated %s (%d test cases included, %d excluded)%n",
+                    System.out.printf("[OK] Generated %s (%d test cases included, %d excluded)%n",
                         repoRoot.relativize(result.targetTestPath()),
                         result.includedCasesCount(),
                         result.excludedCasesCount());
@@ -169,14 +169,14 @@ public class TestGeneratorApp implements Callable<Integer> {
                 if (audit) {
                     System.out.printf("  [SKIP] %-28s (track-specific, no upstream canonical data)%n", slug);
                 } else {
-                    System.out.printf(" ⚠️ Skipped: %s%n", e.getMessage());
+                    System.out.printf("[SKIP] %s%n", e.getMessage());
                 }
             } catch (Exception e) {
                 failureCount++;
                 if (audit) {
                     System.out.printf("  [FAIL] %-28s : %s%n", slug, e.getMessage());
                 } else {
-                    System.out.printf(" ❌ Failed: %s%n", e.getMessage());
+                    System.out.printf("[FAIL] %s%n", e.getMessage());
                 }
             }
         }

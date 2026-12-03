@@ -136,7 +136,7 @@ jobs:
             printf "Processing exercise: %s\n" "$slug"
             printf "========================================\n"
 
-            branch_name="sync-tests/${slug}"
+            branch_name="sync-tests-${slug}"
             git checkout -f -B "$branch_name" "$base_sha"
             git clean -fd exercises/practice
 
@@ -207,7 +207,7 @@ jobs:
           _This PR is managed automatically by the [Create Configlet Sync Issues](${{ github.server_url }}/${{ github.repository }}/actions/workflows/create-configlet-sync-issues.yml) workflow._
           PR_BODY_EOF
 
-              pr_title="[configlet] ${slug}: sync missing test cases"
+              pr_title="🤖 ${slug}: sync missing test cases"
               existing_pr=$(gh pr list \
                 --repo "$repo" \
                 --head "$branch_name" \
