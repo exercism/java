@@ -1,4 +1,4 @@
-name: Create Configlet Sync Issues
+name: Sync Tests
 
 on:
   workflow_call:
@@ -10,7 +10,7 @@ permissions:
   pull-requests: write
 
 jobs:
-  create-sync-issues:
+  sync-tests:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
 
@@ -204,7 +204,7 @@ jobs:
           ### Synced test cases
 
           ${missing_tests}
-          _This PR is managed automatically by the [Create Configlet Sync Issues](${{ github.server_url }}/${{ github.repository }}/actions/workflows/create-configlet-sync-issues.yml) workflow._
+          _This PR is managed automatically by the [Sync Tests](${{ github.server_url }}/${{ github.repository }}/actions/workflows/sync-tests.yml) workflow._
           PR_BODY_EOF
 
               pr_title="🤖 ${slug}: sync missing test cases"
@@ -265,7 +265,7 @@ jobs:
           For detailed instructions on how to fetch configlet and update the tests, please see the **"How to do this task"** section in the main tracking issue:
           👉 **[Read the instructions here](${{ github.server_url }}/${{ github.repository }}/issues/${PARENT_NUMBER:-none})**
 
-          _This issue is managed automatically by the [Create Configlet Sync Issues](${{ github.server_url }}/${{ github.repository }}/actions/workflows/create-configlet-sync-issues.yml) workflow._
+          _This issue is managed automatically by the [Sync Tests](${{ github.server_url }}/${{ github.repository }}/actions/workflows/sync-tests.yml) workflow._
           ISSUE_BODY_EOF
 
               if [[ -z "$existing_issue" ]]; then
