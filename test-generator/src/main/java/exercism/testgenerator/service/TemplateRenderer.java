@@ -2270,11 +2270,16 @@ public class TemplateRenderer {
             java.util.List<String> lines = new java.util.ArrayList<>();
             lines.add("CircularBuffer<Integer> buffer = new CircularBuffer<>(" + capacity + ");");
 
-            if (ops.isArray()) {
+            if (ops.isArray() && !ops.isEmpty()) {
+                lines.add("");
+                boolean prevWasException = false;
                 for (JsonNode op : ops) {
                     String operation = op.path("operation").asText();
                     boolean shouldSucceed = op.path("should_succeed").asBoolean(true);
-                    lines.add("");
+                    boolean isException = ("write".equals(operation) || "read".equals(operation)) && !shouldSucceed;
+                    if ((isException && lines.size() > 2) || prevWasException) {
+                        lines.add("");
+                    }
                     switch (operation) {
                         case "write" -> {
                             int item = op.path("item").asInt();
@@ -2304,6 +2309,7 @@ public class TemplateRenderer {
                             lines.add("buffer.clear();");
                         }
                     }
+                    prevWasException = isException;
                 }
             }
             return String.join("\n        ", lines);

@@ -1,3 +1,4 @@
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -6,7 +7,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 public class BottleSongTest {
 
-    private BottleSong bottleSong = new BottleSong();
+    private BottleSong bottleSong;
+
+    @BeforeEach
+    public void setUp() {
+        bottleSong = new BottleSong();
+    }
 {{#each testCases}}
 
     {{#if disabled}}

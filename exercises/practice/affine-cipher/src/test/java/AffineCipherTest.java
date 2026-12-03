@@ -1,3 +1,4 @@
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -7,7 +8,12 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 
 public class AffineCipherTest {
 
-    private AffineCipher affineCipher = new AffineCipher();
+    private AffineCipher affineCipher;
+
+    @BeforeEach
+    public void setUp() {
+        affineCipher = new AffineCipher();
+    }
 
     @Test
     @DisplayName("encode -> encode yes")

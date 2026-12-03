@@ -1,3 +1,4 @@
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -6,7 +7,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 public class FoodChainTest {
 
-    private FoodChain foodChain = new FoodChain();
+    private FoodChain foodChain;
+
+    @BeforeEach
+    public void setUp() {
+        foodChain = new FoodChain();
+    }
 
     @Test
     @DisplayName("fly")

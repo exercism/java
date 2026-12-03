@@ -1,3 +1,4 @@
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -9,7 +10,12 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 
 public class VariableLengthQuantityTest {
 
-    private VariableLengthQuantity variableLengthQuantity = new VariableLengthQuantity();
+    private VariableLengthQuantity variableLengthQuantity;
+
+    @BeforeEach
+    public void setUp() {
+        variableLengthQuantity = new VariableLengthQuantity();
+    }
 
     @Test
     @DisplayName("Encode a series of integers, producing a series of bytes. -> zero")

@@ -1,3 +1,4 @@
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -6,7 +7,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 public class TwelveDaysTest {
 
-    private TwelveDays twelveDays = new TwelveDays();
+    private TwelveDays twelveDays;
+
+    @BeforeEach
+    public void setUp() {
+        twelveDays = new TwelveDays();
+    }
 
     @Test
     @DisplayName("verse -> first day a partridge in a pear tree")

@@ -1,3 +1,4 @@
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -6,7 +7,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 public class DnDCharacterTest {
 
-    private DnDCharacter dndCharacter = new DnDCharacter();
+    private DnDCharacter dndCharacter;
+
+    @BeforeEach
+    public void setUp() {
+        dndCharacter = new DnDCharacter();
+    }
 
     @Test
     @DisplayName("ability modifier -> ability modifier for score 3 is -4")

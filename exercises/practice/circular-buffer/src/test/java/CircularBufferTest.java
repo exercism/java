@@ -24,7 +24,6 @@ public class CircularBufferTest {
         CircularBuffer<Integer> buffer = new CircularBuffer<>(1);
 
         buffer.write(1);
-
         assertThat(buffer.read()).isEqualTo(1);
     }
 
@@ -35,7 +34,6 @@ public class CircularBufferTest {
         CircularBuffer<Integer> buffer = new CircularBuffer<>(1);
 
         buffer.write(1);
-
         assertThat(buffer.read()).isEqualTo(1);
 
         assertThatExceptionOfType(BufferIOException.class)
@@ -50,11 +48,8 @@ public class CircularBufferTest {
         CircularBuffer<Integer> buffer = new CircularBuffer<>(2);
 
         buffer.write(1);
-
         buffer.write(2);
-
         assertThat(buffer.read()).isEqualTo(1);
-
         assertThat(buffer.read()).isEqualTo(2);
     }
 
@@ -78,11 +73,8 @@ public class CircularBufferTest {
         CircularBuffer<Integer> buffer = new CircularBuffer<>(1);
 
         buffer.write(1);
-
         assertThat(buffer.read()).isEqualTo(1);
-
         buffer.write(2);
-
         assertThat(buffer.read()).isEqualTo(2);
     }
 
@@ -93,15 +85,10 @@ public class CircularBufferTest {
         CircularBuffer<Integer> buffer = new CircularBuffer<>(3);
 
         buffer.write(1);
-
         buffer.write(2);
-
         assertThat(buffer.read()).isEqualTo(1);
-
         buffer.write(3);
-
         assertThat(buffer.read()).isEqualTo(2);
-
         assertThat(buffer.read()).isEqualTo(3);
     }
 
@@ -112,7 +99,6 @@ public class CircularBufferTest {
         CircularBuffer<Integer> buffer = new CircularBuffer<>(1);
 
         buffer.write(1);
-
         buffer.clear();
 
         assertThatExceptionOfType(BufferIOException.class)
@@ -127,11 +113,8 @@ public class CircularBufferTest {
         CircularBuffer<Integer> buffer = new CircularBuffer<>(1);
 
         buffer.write(1);
-
         buffer.clear();
-
         buffer.write(2);
-
         assertThat(buffer.read()).isEqualTo(2);
     }
 
@@ -142,9 +125,7 @@ public class CircularBufferTest {
         CircularBuffer<Integer> buffer = new CircularBuffer<>(1);
 
         buffer.clear();
-
         buffer.write(1);
-
         assertThat(buffer.read()).isEqualTo(1);
     }
 
@@ -155,11 +136,8 @@ public class CircularBufferTest {
         CircularBuffer<Integer> buffer = new CircularBuffer<>(2);
 
         buffer.write(1);
-
         buffer.overwrite(2);
-
         assertThat(buffer.read()).isEqualTo(1);
-
         assertThat(buffer.read()).isEqualTo(2);
     }
 
@@ -170,13 +148,9 @@ public class CircularBufferTest {
         CircularBuffer<Integer> buffer = new CircularBuffer<>(2);
 
         buffer.write(1);
-
         buffer.write(2);
-
         buffer.overwrite(3);
-
         assertThat(buffer.read()).isEqualTo(2);
-
         assertThat(buffer.read()).isEqualTo(3);
     }
 
@@ -187,21 +161,13 @@ public class CircularBufferTest {
         CircularBuffer<Integer> buffer = new CircularBuffer<>(3);
 
         buffer.write(1);
-
         buffer.write(2);
-
         buffer.write(3);
-
         assertThat(buffer.read()).isEqualTo(1);
-
         buffer.write(4);
-
         buffer.overwrite(5);
-
         assertThat(buffer.read()).isEqualTo(3);
-
         assertThat(buffer.read()).isEqualTo(4);
-
         assertThat(buffer.read()).isEqualTo(5);
     }
 
@@ -212,17 +178,11 @@ public class CircularBufferTest {
         CircularBuffer<Integer> buffer = new CircularBuffer<>(2);
 
         buffer.clear();
-
         buffer.write(1);
-
         buffer.write(2);
-
         buffer.overwrite(3);
-
         buffer.overwrite(4);
-
         assertThat(buffer.read()).isEqualTo(3);
-
         assertThat(buffer.read()).isEqualTo(4);
 
         assertThatExceptionOfType(BufferIOException.class)

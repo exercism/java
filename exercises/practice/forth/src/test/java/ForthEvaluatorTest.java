@@ -1,3 +1,4 @@
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -9,7 +10,12 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 
 public class ForthEvaluatorTest {
 
-    private ForthEvaluator forthEvaluator = new ForthEvaluator();
+    private ForthEvaluator forthEvaluator;
+
+    @BeforeEach
+    public void setUp() {
+        forthEvaluator = new ForthEvaluator();
+    }
 
     @Test
     @DisplayName("parsing and numbers -> numbers just get pushed onto the stack")

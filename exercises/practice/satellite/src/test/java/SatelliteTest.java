@@ -1,3 +1,4 @@
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -9,7 +10,12 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 
 public class SatelliteTest {
 
-    private Satellite satellite = new Satellite();
+    private Satellite satellite;
+
+    @BeforeEach
+    public void setUp() {
+        satellite = new Satellite();
+    }
 
     @Test
     @DisplayName("Empty tree")

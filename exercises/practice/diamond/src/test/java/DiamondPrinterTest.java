@@ -1,3 +1,4 @@
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -6,7 +7,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 public class DiamondPrinterTest {
 
-    private DiamondPrinter diamondPrinter = new DiamondPrinter();
+    private DiamondPrinter diamondPrinter;
+
+    @BeforeEach
+    public void setUp() {
+        diamondPrinter = new DiamondPrinter();
+    }
 
     @Test
     @DisplayName("Degenerate case with a single 'A' row")
