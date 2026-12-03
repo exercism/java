@@ -3501,18 +3501,31 @@ public class TemplateRenderer {
             String trimmed = line.trim();
 
             if (trimmed.isEmpty()) {
-                if (prevWasAnnotation) {
-                    int nextIdx = i + 1;
-                    while (nextIdx < lines.length && lines[nextIdx].trim().isEmpty()) {
-                        nextIdx++;
+                int nextIdx = i + 1;
+                while (nextIdx < lines.length && lines[nextIdx].trim().isEmpty()) {
+                    nextIdx++;
+                }
+
+                if (!result.isEmpty()) {
+                    String prevLine = result.get(result.size() - 1);
+                    String prevTrimmed = prevLine.trim();
+                    if (!prevTrimmed.isEmpty() && Character.isWhitespace(prevLine.charAt(0))
+                            && prevTrimmed.endsWith("{")) {
+                        continue;
                     }
-                    if (nextIdx < lines.length) {
-                        String nextTrimmed = lines[nextIdx].trim();
-                        if (nextTrimmed.startsWith("@") || nextTrimmed.startsWith("public ")
-                                || nextTrimmed.startsWith("void ") || nextTrimmed.startsWith("private ")
-                                || nextTrimmed.startsWith("protected ") || nextTrimmed.startsWith("default ")) {
-                            continue;
-                        }
+                }
+
+                if (nextIdx < lines.length) {
+                    String nextLine = lines[nextIdx];
+                    String nextTrimmed = nextLine.trim();
+                    if (!nextTrimmed.isEmpty() && Character.isWhitespace(nextLine.charAt(0))
+                            && nextTrimmed.startsWith("}")) {
+                        continue;
+                    }
+                    if (prevWasAnnotation && (nextTrimmed.startsWith("@") || nextTrimmed.startsWith("public ")
+                            || nextTrimmed.startsWith("void ") || nextTrimmed.startsWith("private ")
+                            || nextTrimmed.startsWith("protected ") || nextTrimmed.startsWith("default "))) {
+                        continue;
                     }
                 }
 

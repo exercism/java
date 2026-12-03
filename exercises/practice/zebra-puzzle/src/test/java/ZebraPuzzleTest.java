@@ -12,7 +12,6 @@ public class ZebraPuzzleTest {
         ZebraPuzzle zebraPuzzle = new ZebraPuzzle();
 
         assertThat(zebraPuzzle.getWaterDrinker()).isEqualTo("Norwegian");
-
     }
 
     @Disabled("Remove to run test")
@@ -22,7 +21,6 @@ public class ZebraPuzzleTest {
         ZebraPuzzle zebraPuzzle = new ZebraPuzzle();
 
         assertThat(zebraPuzzle.getZebraOwner()).isEqualTo("Japanese");
-
     }
 
 }

@@ -17,19 +17,16 @@ public class FoodChainTest {
     @Test
     @DisplayName("fly")
     public void fly() {
-
         assertThat(foodChain.verse(1))
                 .isEqualTo("I know an old lady who swallowed a fly."
                         + "\n"
                         + "I don't know why she swallowed the fly. Perhaps she'll die.");
-
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("spider")
     public void spider() {
-
         assertThat(foodChain.verse(2))
                 .isEqualTo("I know an old lady who swallowed a spider."
                         + "\n"
@@ -38,14 +35,12 @@ public class FoodChainTest {
                         + "She swallowed the spider to catch the fly."
                         + "\n"
                         + "I don't know why she swallowed the fly. Perhaps she'll die.");
-
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("bird")
     public void bird() {
-
         assertThat(foodChain.verse(3))
                 .isEqualTo("I know an old lady who swallowed a bird."
                         + "\n"
@@ -57,14 +52,12 @@ public class FoodChainTest {
                         + "She swallowed the spider to catch the fly."
                         + "\n"
                         + "I don't know why she swallowed the fly. Perhaps she'll die.");
-
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("cat")
     public void cat() {
-
         assertThat(foodChain.verse(4))
                 .isEqualTo("I know an old lady who swallowed a cat."
                         + "\n"
@@ -78,14 +71,12 @@ public class FoodChainTest {
                         + "She swallowed the spider to catch the fly."
                         + "\n"
                         + "I don't know why she swallowed the fly. Perhaps she'll die.");
-
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("dog")
     public void dog() {
-
         assertThat(foodChain.verse(5))
                 .isEqualTo("I know an old lady who swallowed a dog."
                         + "\n"
@@ -101,14 +92,12 @@ public class FoodChainTest {
                         + "She swallowed the spider to catch the fly."
                         + "\n"
                         + "I don't know why she swallowed the fly. Perhaps she'll die.");
-
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("goat")
     public void goat() {
-
         assertThat(foodChain.verse(6))
                 .isEqualTo("I know an old lady who swallowed a goat."
                         + "\n"
@@ -126,14 +115,12 @@ public class FoodChainTest {
                         + "She swallowed the spider to catch the fly."
                         + "\n"
                         + "I don't know why she swallowed the fly. Perhaps she'll die.");
-
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("cow")
     public void cow() {
-
         assertThat(foodChain.verse(7))
                 .isEqualTo("I know an old lady who swallowed a cow."
                         + "\n"
@@ -153,26 +140,22 @@ public class FoodChainTest {
                         + "She swallowed the spider to catch the fly."
                         + "\n"
                         + "I don't know why she swallowed the fly. Perhaps she'll die.");
-
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("horse")
     public void horse() {
-
         assertThat(foodChain.verse(8))
                 .isEqualTo("I know an old lady who swallowed a horse."
                         + "\n"
                         + "She's dead, of course!");
-
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("multiple verses")
     public void multipleVerses() {
-
         assertThat(foodChain.verses(1, 3))
                 .isEqualTo("I know an old lady who swallowed a fly."
                         + "\n"
@@ -200,14 +183,12 @@ public class FoodChainTest {
                         + "She swallowed the spider to catch the fly."
                         + "\n"
                         + "I don't know why she swallowed the fly. Perhaps she'll die.");
-
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("full song")
     public void fullSong() {
-
         assertThat(foodChain.verses(1, 8))
                 .isEqualTo("I know an old lady who swallowed a fly."
                         + "\n"
@@ -313,7 +294,6 @@ public class FoodChainTest {
                         + "I know an old lady who swallowed a horse."
                         + "\n"
                         + "She's dead, of course!");
-
     }
 
 }

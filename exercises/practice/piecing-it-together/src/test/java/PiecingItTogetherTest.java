@@ -29,7 +29,6 @@ public class PiecingItTogetherTest {
     @Test
     @DisplayName("1000 pieces puzzle with 1.6 aspect ratio")
     public void test1000PiecesPuzzleWith16AspectRatio() {
-
         JigsawInfo input = new JigsawInfo.Builder()
                 .pieces(1000)
                 .aspectRatio(1.6)
@@ -45,14 +44,12 @@ public class PiecingItTogetherTest {
                 .build();
         JigsawInfo actual = PiecingItTogether.getCompleteInformation(input);
         assertJigsawInfoEquals(actual, expected);
-
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("square puzzle with 32 rows")
     public void squarePuzzleWith32Rows() {
-
         JigsawInfo input = new JigsawInfo.Builder()
                 .rows(32)
                 .format("square")
@@ -68,14 +65,12 @@ public class PiecingItTogetherTest {
                 .build();
         JigsawInfo actual = PiecingItTogether.getCompleteInformation(input);
         assertJigsawInfoEquals(actual, expected);
-
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("400 pieces square puzzle with only inside pieces and aspect ratio")
     public void test400PiecesSquarePuzzleWithOnlyInsidePiecesAndAspectRatio() {
-
         JigsawInfo input = new JigsawInfo.Builder()
                 .inside(324)
                 .aspectRatio(1.0)
@@ -91,14 +86,12 @@ public class PiecingItTogetherTest {
                 .build();
         JigsawInfo actual = PiecingItTogether.getCompleteInformation(input);
         assertJigsawInfoEquals(actual, expected);
-
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("1500 pieces landscape puzzle with 30 rows and 5:3 aspect ratio")
     public void test1500PiecesLandscapePuzzleWith30RowsAnd53AspectRatio() {
-
         JigsawInfo input = new JigsawInfo.Builder()
                 .rows(30)
                 .aspectRatio(1.6666666666666667)
@@ -114,14 +107,12 @@ public class PiecingItTogetherTest {
                 .build();
         JigsawInfo actual = PiecingItTogether.getCompleteInformation(input);
         assertJigsawInfoEquals(actual, expected);
-
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("300 pieces portrait puzzle with 70 border pieces")
     public void test300PiecesPortraitPuzzleWith70BorderPieces() {
-
         JigsawInfo input = new JigsawInfo.Builder()
                 .pieces(300)
                 .border(70)
@@ -138,14 +129,12 @@ public class PiecingItTogetherTest {
                 .build();
         JigsawInfo actual = PiecingItTogether.getCompleteInformation(input);
         assertJigsawInfoEquals(actual, expected);
-
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("puzzle with insufficient data")
     public void puzzleWithInsufficientData() {
-
         JigsawInfo input = new JigsawInfo.Builder()
                 .pieces(1500)
                 .format("landscape")
@@ -153,14 +142,12 @@ public class PiecingItTogetherTest {
         assertThatExceptionOfType(IllegalArgumentException.class)
                 .isThrownBy(() -> PiecingItTogether.getCompleteInformation(input))
                 .withMessage("Insufficient data");
-
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("puzzle with contradictory data")
     public void puzzleWithContradictoryData() {
-
         JigsawInfo input = new JigsawInfo.Builder()
                 .rows(100)
                 .columns(1000)
@@ -169,7 +156,6 @@ public class PiecingItTogetherTest {
         assertThatExceptionOfType(IllegalArgumentException.class)
                 .isThrownBy(() -> PiecingItTogether.getCompleteInformation(input))
                 .withMessage("Contradictory data");
-
     }
 
 }

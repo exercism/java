@@ -18,7 +18,6 @@ public class RelativeDistanceTest {
         assertThat(rd.degreeOfSeparation("Vera", "Tomoko"))
 
                 .isEqualTo(1);
-
     }
 
     @Disabled("Remove to run test")
@@ -31,7 +30,6 @@ public class RelativeDistanceTest {
         assertThat(rd.degreeOfSeparation("Olga", "Yassin"))
 
                 .isEqualTo(1);
-
     }
 
     @Disabled("Remove to run test")
@@ -44,7 +42,6 @@ public class RelativeDistanceTest {
         assertThat(rd.degreeOfSeparation("Khadija", "Rami"))
 
                 .isEqualTo(2);
-
     }
 
     @Disabled("Remove to run test")
@@ -57,7 +54,6 @@ public class RelativeDistanceTest {
         assertThat(rd.degreeOfSeparation("Priya", "Kaito"))
 
                 .isEqualTo(-1);
-
     }
 
     @Disabled("Remove to run test")
@@ -123,7 +119,6 @@ public class RelativeDistanceTest {
         assertThat(rd.degreeOfSeparation("Dimitri", "Fabio"))
 
                 .isEqualTo(9);
-
     }
 
     @Disabled("Remove to run test")
@@ -189,7 +184,6 @@ public class RelativeDistanceTest {
         assertThat(rd.degreeOfSeparation("Lucia", "Jun"))
 
                 .isEqualTo(14);
-
     }
 
     @Disabled("Remove to run test")
@@ -255,7 +249,6 @@ public class RelativeDistanceTest {
         assertThat(rd.degreeOfSeparation("Wyatt", "Xia"))
 
                 .isEqualTo(12);
-
     }
 
 }

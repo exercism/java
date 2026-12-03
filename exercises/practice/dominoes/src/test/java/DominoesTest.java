@@ -18,7 +18,6 @@ public class DominoesTest {
 
         List<Domino> chain = dominoes.formChain(dominoesList);
         assertValidChain(dominoesList, chain);
-
     }
 
     @Disabled("Remove to run test")
@@ -30,7 +29,6 @@ public class DominoesTest {
 
         List<Domino> chain = dominoes.formChain(dominoesList);
         assertValidChain(dominoesList, chain);
-
     }
 
     @Disabled("Remove to run test")
@@ -43,7 +41,6 @@ public class DominoesTest {
         assertThatExceptionOfType(ChainNotFoundException.class)
                 .isThrownBy(() -> dominoes.formChain(dominoesList))
                 .withMessage("No domino chain found.");
-
     }
 
     @Disabled("Remove to run test")
@@ -59,7 +56,6 @@ public class DominoesTest {
 
         List<Domino> chain = dominoes.formChain(dominoesList);
         assertValidChain(dominoesList, chain);
-
     }
 
     @Disabled("Remove to run test")
@@ -75,7 +71,6 @@ public class DominoesTest {
 
         List<Domino> chain = dominoes.formChain(dominoesList);
         assertValidChain(dominoesList, chain);
-
     }
 
     @Disabled("Remove to run test")
@@ -92,7 +87,6 @@ public class DominoesTest {
         assertThatExceptionOfType(ChainNotFoundException.class)
                 .isThrownBy(() -> dominoes.formChain(dominoesList))
                 .withMessage("No domino chain found.");
-
     }
 
     @Disabled("Remove to run test")
@@ -105,7 +99,6 @@ public class DominoesTest {
         assertThatExceptionOfType(ChainNotFoundException.class)
                 .isThrownBy(() -> dominoes.formChain(dominoesList))
                 .withMessage("No domino chain found.");
-
     }
 
     @Disabled("Remove to run test")
@@ -123,7 +116,6 @@ public class DominoesTest {
         assertThatExceptionOfType(ChainNotFoundException.class)
                 .isThrownBy(() -> dominoes.formChain(dominoesList))
                 .withMessage("No domino chain found.");
-
     }
 
     @Disabled("Remove to run test")
@@ -141,7 +133,6 @@ public class DominoesTest {
         assertThatExceptionOfType(ChainNotFoundException.class)
                 .isThrownBy(() -> dominoes.formChain(dominoesList))
                 .withMessage("No domino chain found.");
-
     }
 
     @Disabled("Remove to run test")
@@ -159,7 +150,6 @@ public class DominoesTest {
 
         List<Domino> chain = dominoes.formChain(dominoesList);
         assertValidChain(dominoesList, chain);
-
     }
 
     @Disabled("Remove to run test")
@@ -178,7 +168,6 @@ public class DominoesTest {
 
         List<Domino> chain = dominoes.formChain(dominoesList);
         assertValidChain(dominoesList, chain);
-
     }
 
     @Disabled("Remove to run test")
@@ -200,7 +189,6 @@ public class DominoesTest {
 
         List<Domino> chain = dominoes.formChain(dominoesList);
         assertValidChain(dominoesList, chain);
-
     }
 
     @Disabled("Remove to run test")
@@ -220,7 +208,6 @@ public class DominoesTest {
         assertThatExceptionOfType(ChainNotFoundException.class)
                 .isThrownBy(() -> dominoes.formChain(dominoesList))
                 .withMessage("No domino chain found.");
-
     }
 
     private void assertValidChain(List<Domino> inputDominoes, List<Domino> outputDominoes) {

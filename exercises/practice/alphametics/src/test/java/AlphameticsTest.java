@@ -13,55 +13,46 @@ public class AlphameticsTest {
     @Test
     @DisplayName("puzzle with three letters")
     public void puzzleWithThreeLetters() throws UnsolvablePuzzleException {
-
         assertThat(new Alphametics("I + BB == ILL").solve())
                 .isEqualTo(Map.ofEntries(
                         entry('I', 1),
                         entry('B', 9),
                         entry('L', 0)
                 ));
-
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("solution must have unique value for each letter")
     public void solutionMustHaveUniqueValueForEachLetter() throws UnsolvablePuzzleException {
-
         assertThatExceptionOfType(UnsolvablePuzzleException.class)
                 .isThrownBy(() -> new Alphametics("A == B").solve());
-
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("leading zero solution is invalid")
     public void leadingZeroSolutionIsInvalid() throws UnsolvablePuzzleException {
-
         assertThatExceptionOfType(UnsolvablePuzzleException.class)
                 .isThrownBy(() -> new Alphametics("ACA + DD == BD").solve());
-
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("puzzle with two digits final carry")
     public void puzzleWithTwoDigitsFinalCarry() throws UnsolvablePuzzleException {
-
         assertThat(new Alphametics("A + A + A + A + A + A + A + A + A + A + A + B == BCC").solve())
                 .isEqualTo(Map.ofEntries(
                         entry('A', 9),
                         entry('B', 1),
                         entry('C', 0)
                 ));
-
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("puzzle with four letters")
     public void puzzleWithFourLetters() throws UnsolvablePuzzleException {
-
         assertThat(new Alphametics("AS + A == MOM").solve())
                 .isEqualTo(Map.ofEntries(
                         entry('A', 9),
@@ -69,14 +60,12 @@ public class AlphameticsTest {
                         entry('M', 1),
                         entry('O', 0)
                 ));
-
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("puzzle with six letters")
     public void puzzleWithSixLetters() throws UnsolvablePuzzleException {
-
         assertThat(new Alphametics("NO + NO + TOO == LATE").solve())
                 .isEqualTo(Map.ofEntries(
                         entry('N', 7),
@@ -86,14 +75,12 @@ public class AlphameticsTest {
                         entry('A', 0),
                         entry('E', 2)
                 ));
-
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("puzzle with seven letters")
     public void puzzleWithSevenLetters() throws UnsolvablePuzzleException {
-
         assertThat(new Alphametics("HE + SEES + THE == LIGHT").solve())
                 .isEqualTo(Map.ofEntries(
                         entry('E', 4),
@@ -104,14 +91,12 @@ public class AlphameticsTest {
                         entry('S', 9),
                         entry('T', 7)
                 ));
-
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("puzzle with eight letters")
     public void puzzleWithEightLetters() throws UnsolvablePuzzleException {
-
         assertThat(new Alphametics("SEND + MORE == MONEY").solve())
                 .isEqualTo(Map.ofEntries(
                         entry('S', 9),
@@ -123,14 +108,12 @@ public class AlphameticsTest {
                         entry('R', 8),
                         entry('Y', 2)
                 ));
-
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("puzzle with ten letters")
     public void puzzleWithTenLetters() throws UnsolvablePuzzleException {
-
         assertThat(new Alphametics("AND + A + STRONG + OFFENSE + AS + A + GOOD == DEFENSE").solve())
                 .isEqualTo(Map.ofEntries(
                         entry('A', 5),
@@ -144,14 +127,12 @@ public class AlphameticsTest {
                         entry('S', 6),
                         entry('T', 9)
                 ));
-
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("puzzle with ten letters and 199 addends")
     public void puzzleWithTenLettersAnd199Addends() throws UnsolvablePuzzleException {
-
         assertThat(new Alphametics("THIS + A + FIRE + THEREFORE + FOR + ALL + HISTORIES + I + TELL + A + "
                         + "TALE + THAT + FALSIFIES + ITS + TITLE + TIS + A + LIE + THE + TALE + "
                         + "OF + THE + LAST + FIRE + HORSES + LATE + AFTER + THE + FIRST + FATHERS "
@@ -185,7 +166,6 @@ public class AlphameticsTest {
                         entry('S', 4),
                         entry('T', 9)
                 ));
-
     }
 
 }
