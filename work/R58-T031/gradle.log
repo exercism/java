@@ -1,0 +1,38 @@
+> Task :compileJava
+> Task :processResources NO-SOURCE
+> Task :classes
+> Task :compileTestJava
+> Task :processTestResources NO-SOURCE
+> Task :testClasses
+
+> Task :test
+
+AlphameticsTest > puzzle with four letters SKIPPED
+
+AlphameticsTest > puzzle with seven letters SKIPPED
+
+AlphameticsTest > puzzle with ten letters and 199 addends SKIPPED
+
+AlphameticsTest > puzzle with three letters PASSED
+
+AlphameticsTest > puzzle with two digits final carry SKIPPED
+
+AlphameticsTest > puzzle with ten letters SKIPPED
+
+AlphameticsTest > leading zero solution is invalid SKIPPED
+
+AlphameticsTest > puzzle with eight letters SKIPPED
+
+AlphameticsTest > solution must have unique value for each letter SKIPPED
+
+AlphameticsTest > puzzle with six letters SKIPPED
+
+R58T031CanonicalCasesTest > puzzle with three letters PASSED
+
+R58T031CanonicalCasesTest > leading zero solution is invalid PASSED
+
+R58T031CanonicalCasesTest > solution must have unique value for each letter PASSED
+
+BUILD SUCCESSFUL in 696ms
+3 actionable tasks: 3 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html

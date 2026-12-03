@@ -1,0 +1,55 @@
+{
+  "entry_count": 10,
+  "entries": [
+    {
+      "uuid": "e0c08b07-9028-4d5f-91e1-d178fead8e1a",
+      "description": "puzzle with three letters",
+      "excluded": false
+    },
+    {
+      "uuid": "a504ee41-cb92-4ec2-9f11-c37e95ab3f25",
+      "description": "solution must have unique value for each letter",
+      "excluded": false
+    },
+    {
+      "uuid": "4e3b81d2-be7b-4c5c-9a80-cd72bc6d465a",
+      "description": "leading zero solution is invalid",
+      "excluded": false
+    },
+    {
+      "uuid": "8a3e3168-d1ee-4df7-94c7-b9c54845ac3a",
+      "description": "puzzle with two digits final carry",
+      "excluded": false
+    },
+    {
+      "uuid": "a9630645-15bd-48b6-a61e-d85c4021cc09",
+      "description": "puzzle with four letters",
+      "excluded": false
+    },
+    {
+      "uuid": "3d905a86-5a52-4e4e-bf80-8951535791bd",
+      "description": "puzzle with six letters",
+      "excluded": false
+    },
+    {
+      "uuid": "4febca56-e7b7-4789-97b9-530d09ba95f0",
+      "description": "puzzle with seven letters",
+      "excluded": false
+    },
+    {
+      "uuid": "12125a75-7284-4f9a-a5fa-191471e0d44f",
+      "description": "puzzle with eight letters",
+      "excluded": false
+    },
+    {
+      "uuid": "fb05955f-38dc-477a-a0b6-5ef78969fffa",
+      "description": "puzzle with ten letters",
+      "excluded": false
+    },
+    {
+      "uuid": "9a101e81-9216-472b-b458-b513a7adacf7",
+      "description": "puzzle with ten letters and 199 addends",
+      "excluded": false
+    }
+  ]
+}

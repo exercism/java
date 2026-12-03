@@ -1,0 +1,6 @@
+{
+  "python": "3.9.6 (default, Oct 19 2026, 19:18:13)  [Clang 21.0.0 (clang-2100.4.1.1)]",
+  "java": "openjdk version \"25.0.5.1\" 2026-11-17",
+  "gradle": "Gradle 9.5.0",
+  "java_home": "/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home"
+}
