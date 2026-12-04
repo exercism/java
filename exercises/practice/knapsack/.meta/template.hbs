@@ -1,3 +1,4 @@
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -8,7 +9,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 public class KnapsackTest {
 
-    private Knapsack knapsack = new Knapsack();
+    private Knapsack knapsack;
+
+    @BeforeEach
+    public void setUp() {
+        knapsack = new Knapsack();
+    }
 {{#each testCases}}
 
     {{#if disabled}}

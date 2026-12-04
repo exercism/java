@@ -1,4 +1,3 @@
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -7,169 +6,165 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 public class RectangleCounterTest {
 
-    private RectangleCounter rectangleCounter;
-
-    @BeforeEach
-    public void setUp() {
-        rectangleCounter = new RectangleCounter();
-    }
-
     @Test
     @DisplayName("no rows")
-    public void testInputWithNoRowsContainsNoRectangles() {
-        String[] inputGrid = new String[]{};
-
-        assertThat(rectangleCounter.countRectangles(inputGrid)).isEqualTo(0);
+    public void noRows() {
+        assertThat(new RectangleCounter().countRectangles(new String[]{}))
+                .isEqualTo(0);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("no columns")
-    public void testInputWithNoColumnsContainsNoRectangles() {
-        String[] inputGrid = new String[]{""};
-
-        assertThat(rectangleCounter.countRectangles(inputGrid)).isEqualTo(0);
+    public void noColumns() {
+        String[] grid = new String[]{
+            ""
+        };
+        assertThat(new RectangleCounter().countRectangles(grid))
+                .isEqualTo(0);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("no rectangles")
-    public void testNonTrivialInputWithNoRectangles() {
-        String[] inputGrid = new String[]{" "};
-
-        assertThat(rectangleCounter.countRectangles(inputGrid)).isEqualTo(0);
+    public void noRectangles() {
+        String[] grid = new String[]{
+            " "
+        };
+        assertThat(new RectangleCounter().countRectangles(grid))
+                .isEqualTo(0);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("one rectangle")
-    public void testInputWithOneRectangle() {
-        String[] inputGrid = new String[]{
+    public void oneRectangle() {
+        String[] grid = new String[]{
             "+-+",
             "| |",
             "+-+"
         };
-
-        assertThat(rectangleCounter.countRectangles(inputGrid)).isEqualTo(1);
+        assertThat(new RectangleCounter().countRectangles(grid))
+                .isEqualTo(1);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("two rectangles without shared parts")
-    public void testInputWithTwoRectanglesWithoutSharedEdges() {
-        String[] inputGrid = new String[]{
+    public void twoRectanglesWithoutSharedParts() {
+        String[] grid = new String[]{
             "  +-+",
             "  | |",
             "+-+-+",
             "| |  ",
             "+-+  "
         };
-
-        assertThat(rectangleCounter.countRectangles(inputGrid)).isEqualTo(2);
+        assertThat(new RectangleCounter().countRectangles(grid))
+                .isEqualTo(2);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("five rectangles with shared parts")
-    public void testInputWithFiveRectanglesWithSharedEdges() {
-        String[] inputGrid = new String[]{
+    public void fiveRectanglesWithSharedParts() {
+        String[] grid = new String[]{
             "  +-+",
             "  | |",
             "+-+-+",
             "| | |",
             "+-+-+"
         };
-
-        assertThat(rectangleCounter.countRectangles(inputGrid)).isEqualTo(5);
+        assertThat(new RectangleCounter().countRectangles(grid))
+                .isEqualTo(5);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("rectangle of height 1 is counted")
-    public void testThatRectangleOfHeightOneIsCounted() {
-        String[] inputGrid = new String[]{
+    public void rectangleOfHeight1IsCounted() {
+        String[] grid = new String[]{
             "+--+",
             "+--+"
         };
-
-        assertThat(rectangleCounter.countRectangles(inputGrid)).isEqualTo(1);
+        assertThat(new RectangleCounter().countRectangles(grid))
+                .isEqualTo(1);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("rectangle of width 1 is counted")
-    public void testThatRectangleOfWidthOneIsCounted() {
-        String[] inputGrid = new String[]{
+    public void rectangleOfWidth1IsCounted() {
+        String[] grid = new String[]{
             "++",
             "||",
             "++"
         };
-
-        assertThat(rectangleCounter.countRectangles(inputGrid)).isEqualTo(1);
+        assertThat(new RectangleCounter().countRectangles(grid))
+                .isEqualTo(1);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("1x1 square is counted")
-    public void testThatOneByOneSquareIsCounted() {
-        String[] inputGrid = new String[]{
+    public void test1x1SquareIsCounted() {
+        String[] grid = new String[]{
             "++",
             "++"
         };
-
-        assertThat(rectangleCounter.countRectangles(inputGrid)).isEqualTo(1);
+        assertThat(new RectangleCounter().countRectangles(grid))
+                .isEqualTo(1);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("only complete rectangles are counted")
-    public void testThatIncompleteRectanglesAreNotCounted() {
-        String[] inputGrid = new String[]{
+    public void onlyCompleteRectanglesAreCounted() {
+        String[] grid = new String[]{
             "  +-+",
             "    |",
             "+-+-+",
             "| | -",
             "+-+-+"
         };
-
-        assertThat(rectangleCounter.countRectangles(inputGrid)).isEqualTo(1);
+        assertThat(new RectangleCounter().countRectangles(grid))
+                .isEqualTo(1);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("rectangles can be of different sizes")
-    public void testThatRectanglesOfDifferentSizesAreAllCounted() {
-        String[] inputGrid = new String[]{
+    public void rectanglesCanBeOfDifferentSizes() {
+        String[] grid = new String[]{
             "+------+----+",
             "|      |    |",
             "+---+--+    |",
             "|   |       |",
             "+---+-------+"
         };
-
-        assertThat(rectangleCounter.countRectangles(inputGrid)).isEqualTo(3);
+        assertThat(new RectangleCounter().countRectangles(grid))
+                .isEqualTo(3);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("corner is required for a rectangle to be complete")
-    public void testThatIntersectionsWithoutCornerCharacterDoNotCountAsRectangleCorners() {
-        String[] inputGrid = new String[]{
+    public void cornerIsRequiredForARectangleToBeComplete() {
+        String[] grid = new String[]{
             "+------+----+",
             "|      |    |",
             "+------+    |",
             "|   |       |",
             "+---+-------+"
         };
-
-        assertThat(rectangleCounter.countRectangles(inputGrid)).isEqualTo(2);
+        assertThat(new RectangleCounter().countRectangles(grid))
+                .isEqualTo(2);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("large input with many rectangles")
-    public void testLargeInputWithManyRectangles() {
-        String[] inputGrid = new String[]{
+    public void largeInputWithManyRectangles() {
+        String[] grid = new String[]{
             "+---+--+----+",
             "|   +--+----+",
             "+---+--+    |",
@@ -179,15 +174,15 @@ public class RectangleCounterTest {
             "+------+  | |",
             "          +-+"
         };
-
-        assertThat(rectangleCounter.countRectangles(inputGrid)).isEqualTo(60);
+        assertThat(new RectangleCounter().countRectangles(grid))
+                .isEqualTo(60);
     }
-    
+
     @Disabled("Remove to run test")
     @Test
     @DisplayName("rectangles must have four sides")
-    public void testRectanglesMustHaveFourSides() {
-        String[] inputGrid = new String[]{
+    public void rectanglesMustHaveFourSides() {
+        String[] grid = new String[]{
             "+-+ +-+",
             "| | | |",
             "+-+-+-+",
@@ -196,7 +191,8 @@ public class RectangleCounterTest {
             "| | | |",
             "+-+ +-+"
         };
-
-        assertThat(rectangleCounter.countRectangles(inputGrid)).isEqualTo(5);
+        assertThat(new RectangleCounter().countRectangles(grid))
+                .isEqualTo(5);
     }
+
 }

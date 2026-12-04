@@ -1,158 +1,114 @@
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import static org.assertj.core.api.Assertions.*;
+import static org.assertj.core.api.Assertions.assertThat;
 
 public class GameOfLifeTest {
+
     @Test
-    @DisplayName("Empty Matrix")
-    public void testEmptyMatrix() {
+    @DisplayName("empty matrix")
+    public void emptyMatrix() {
         int[][] matrix = new int[][]{};
-        assertThat(new GameOfLife().tick(matrix)).isEmpty();
+        int[][] expected = new int[][]{};
+
+        assertThat(new GameOfLife().tick(matrix))
+                .isDeepEqualTo(expected);
     }
 
     @Disabled("Remove to run test")
     @Test
-    @DisplayName("Live cells with zero live neighbors die")
-    public void testLiveCellsWithZeroLiveNeighborsDie() {
-        int[][] matrix = {
-                {0, 0, 0},
-                {0, 1, 0},
-                {0, 0, 0}
-        };
+    @DisplayName("live cells with zero live neighbors die")
+    public void liveCellsWithZeroLiveNeighborsDie() {
+        int[][] matrix = new int[][]{{0, 0, 0}, {0, 1, 0}, {0, 0, 0}};
+        int[][] expected = new int[][]{{0, 0, 0}, {0, 0, 0}, {0, 0, 0}};
 
-        int[][] expected = {
-                {0, 0, 0},
-                {0, 0, 0},
-                {0, 0, 0}
-        };
-
-        assertThat(new GameOfLife().tick(matrix)).isEqualTo(expected);
+        assertThat(new GameOfLife().tick(matrix))
+                .isDeepEqualTo(expected);
     }
 
     @Disabled("Remove to run test")
     @Test
-    @DisplayName("Live cells with only one live neighbor die")
-    public void testLiveCellsWithOnlyOneLiveNeighborsDie() {
-        int[][] matrix = {
-                {0, 0, 0},
-                {0, 1, 0},
-                {0, 1, 0}};
+    @DisplayName("live cells with only one live neighbor die")
+    public void liveCellsWithOnlyOneLiveNeighborDie() {
+        int[][] matrix = new int[][]{{0, 0, 0}, {0, 1, 0}, {0, 1, 0}};
+        int[][] expected = new int[][]{{0, 0, 0}, {0, 0, 0}, {0, 0, 0}};
 
-        int[][] expected = {
-                {0, 0, 0},
-                {0, 0, 0},
-                {0, 0, 0}
-        };
-
-        assertThat(new GameOfLife().tick(matrix)).isEqualTo(expected);
+        assertThat(new GameOfLife().tick(matrix))
+                .isDeepEqualTo(expected);
     }
 
     @Disabled("Remove to run test")
     @Test
-    @DisplayName("Live cells with two live neighbors stay alive")
-    public void testLiveCellsWithTwoLiveNeighborsStayAlive() {
-        int[][] matrix = {
-                {1, 0, 1},
-                {1, 0, 1},
-                {1, 0, 1}
-        };
+    @DisplayName("live cells with two live neighbors stay alive")
+    public void liveCellsWithTwoLiveNeighborsStayAlive() {
+        int[][] matrix = new int[][]{{1, 0, 1}, {1, 0, 1}, {1, 0, 1}};
+        int[][] expected = new int[][]{{0, 0, 0}, {1, 0, 1}, {0, 0, 0}};
 
-        int[][] expected = {
-                {0, 0, 0},
-                {1, 0, 1},
-                {0, 0, 0}
-        };
-
-        assertThat(new GameOfLife().tick(matrix)).isEqualTo(expected);
+        assertThat(new GameOfLife().tick(matrix))
+                .isDeepEqualTo(expected);
     }
 
     @Disabled("Remove to run test")
     @Test
-    @DisplayName("Live cells with three live neighbors stay alive")
-    public void testLiveCellsWithThreeLiveNeighborsStayAlive() {
-        int[][] matrix = {
-                {0, 1, 0},
-                {1, 0, 0},
-                {1, 1, 0}
-        };
+    @DisplayName("live cells with three live neighbors stay alive")
+    public void liveCellsWithThreeLiveNeighborsStayAlive() {
+        int[][] matrix = new int[][]{{0, 1, 0}, {1, 0, 0}, {1, 1, 0}};
+        int[][] expected = new int[][]{{0, 0, 0}, {1, 0, 0}, {1, 1, 0}};
 
-        int[][] expected = {
-                {0, 0, 0},
-                {1, 0, 0},
-                {1, 1, 0}
-
-        };
-
-        assertThat(new GameOfLife().tick(matrix)).isEqualTo(expected);
+        assertThat(new GameOfLife().tick(matrix))
+                .isDeepEqualTo(expected);
     }
 
     @Disabled("Remove to run test")
     @Test
-    @DisplayName("Dead cells with three live neighbors become alive")
-    public void testDeadCellsWithThreeLiveNeighborsBecomeAlive() {
-        int[][] matrix = {
-                {1, 1, 0},
-                {0, 0, 0},
-                {1, 0, 0}
-        };
+    @DisplayName("dead cells with three live neighbors become alive")
+    public void deadCellsWithThreeLiveNeighborsBecomeAlive() {
+        int[][] matrix = new int[][]{{1, 1, 0}, {0, 0, 0}, {1, 0, 0}};
+        int[][] expected = new int[][]{{0, 0, 0}, {1, 1, 0}, {0, 0, 0}};
 
-        int[][] expected = {
-                {0, 0, 0},
-                {1, 1, 0},
-                {0, 0, 0}
-        };
-
-        assertThat(new GameOfLife().tick(matrix)).isEqualTo(expected);
+        assertThat(new GameOfLife().tick(matrix))
+                .isDeepEqualTo(expected);
     }
 
     @Disabled("Remove to run test")
     @Test
-    @DisplayName("Live cells with four or more neighbors die")
-    public void testLiveCellsWithFourOrMoreNeighborsDie() {
-        int[][] matrix = {
-            {1, 1, 1},
-            {1, 1, 1},
-            {1, 1, 1}
-        };
+    @DisplayName("live cells with four or more neighbors die")
+    public void liveCellsWithFourOrMoreNeighborsDie() {
+        int[][] matrix = new int[][]{{1, 1, 1}, {1, 1, 1}, {1, 1, 1}};
+        int[][] expected = new int[][]{{1, 0, 1}, {0, 0, 0}, {1, 0, 1}};
 
-        int[][] expected = {
-                {1, 0, 1},
-                {0, 0, 0},
-                {1, 0, 1}
-        };
-
-        assertThat(new GameOfLife().tick(matrix)).isEqualTo(expected);
+        assertThat(new GameOfLife().tick(matrix))
+                .isDeepEqualTo(expected);
     }
 
     @Disabled("Remove to run test")
     @Test
-    @DisplayName("Bigger Matrix")
-    public void testBiggerMatrix () {
-        int[][] matrix = {
-                {1, 1, 0, 1, 1, 0, 0, 0},
-                {1, 0, 1, 1, 0, 0, 0, 0},
-                {1, 1, 1, 0, 0, 1, 1, 1},
-                {0, 0, 0, 0, 0, 1, 1, 0},
-                {1, 0, 0, 0, 1, 1, 0, 0},
-                {1, 1, 0, 0, 0, 1, 1, 1},
-                {0, 0, 1, 0, 1, 0, 0, 1},
-                {1, 0, 0, 0, 0, 0, 1, 1}
+    @DisplayName("bigger matrix")
+    public void biggerMatrix() {
+        int[][] matrix = new int[][]{
+            {1, 1, 0, 1, 1, 0, 0, 0},
+            {1, 0, 1, 1, 0, 0, 0, 0},
+            {1, 1, 1, 0, 0, 1, 1, 1},
+            {0, 0, 0, 0, 0, 1, 1, 0},
+            {1, 0, 0, 0, 1, 1, 0, 0},
+            {1, 1, 0, 0, 0, 1, 1, 1},
+            {0, 0, 1, 0, 1, 0, 0, 1},
+            {1, 0, 0, 0, 0, 0, 1, 1}
+        };
+        int[][] expected = new int[][]{
+            {1, 1, 0, 1, 1, 0, 0, 0},
+            {0, 0, 0, 0, 0, 1, 1, 0},
+            {1, 0, 1, 1, 1, 1, 0, 1},
+            {1, 0, 0, 0, 0, 0, 0, 1},
+            {1, 1, 0, 0, 1, 0, 0, 1},
+            {1, 1, 0, 1, 0, 0, 0, 1},
+            {1, 0, 0, 0, 0, 0, 0, 0},
+            {0, 0, 0, 0, 0, 0, 1, 1}
         };
 
-        int[][] expected = {
-                {1, 1, 0, 1, 1, 0, 0, 0},
-                {0, 0, 0, 0, 0, 1, 1, 0},
-                {1, 0, 1, 1, 1, 1, 0, 1},
-                {1, 0, 0, 0, 0, 0, 0, 1},
-                {1, 1, 0, 0, 1, 0, 0, 1},
-                {1, 1, 0, 1, 0, 0, 0, 1},
-                {1, 0, 0, 0, 0, 0, 0, 0},
-                {0, 0, 0, 0, 0, 0, 1, 1}
-        };
-
-        assertThat(new GameOfLife().tick(matrix)).isEqualTo(expected);
+        assertThat(new GameOfLife().tick(matrix))
+                .isDeepEqualTo(expected);
     }
 
 }

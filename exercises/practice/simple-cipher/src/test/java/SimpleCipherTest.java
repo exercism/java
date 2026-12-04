@@ -8,11 +8,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class SimpleCipherTest {
 
     private Cipher randomKeyCipher;
-    private Cipher substitutionCipher = new Cipher("abcdefghij");
+    private Cipher substitutionCipher;
 
     @BeforeEach
     public void setup() {
         randomKeyCipher = new Cipher();
+        substitutionCipher = new Cipher("abcdefghij");
     }
 
     @Test

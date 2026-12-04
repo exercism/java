@@ -8,224 +8,129 @@ public class SumOfMultiplesTest {
 
     @Test
     @DisplayName("no multiples within limit")
-    public void testNoMultiplesWithinLimit() {
-
-        int[] set = {
-            3,
-            5
-        };
-        int output = new SumOfMultiples(1, set).getSum();
-        assertThat(output).isEqualTo(0);
-
+    public void noMultiplesWithinLimit() {
+        assertThat(new SumOfMultiples(1, new int[]{3, 5}).getSum())
+                .isEqualTo(0);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("one factor has multiples within limit")
-    public void testOneFactorHasMultiplesWithinLimit() {
-
-        int[] set = {
-            3,
-            5
-        };
-        int output = new SumOfMultiples(4, set).getSum();
-        assertThat(output).isEqualTo(3);
-
+    public void oneFactorHasMultiplesWithinLimit() {
+        assertThat(new SumOfMultiples(4, new int[]{3, 5}).getSum())
+                .isEqualTo(3);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("more than one multiple within limit")
-    public void testMoreThanOneMultipleWithinLimit() {
-
-        int[] set = {
-            3
-        };
-        int output = new SumOfMultiples(7, set).getSum();
-        assertThat(output).isEqualTo(9);
-
+    public void moreThanOneMultipleWithinLimit() {
+        assertThat(new SumOfMultiples(7, new int[]{3}).getSum())
+                .isEqualTo(9);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("more than one factor with multiples within limit")
-    public void testMoreThanOneFactorWithMultiplesWithinLimit() {
-
-        int[] set = {
-            3,
-            5
-        };
-        int output = new SumOfMultiples(10, set).getSum();
-        assertThat(output).isEqualTo(23);
-
+    public void moreThanOneFactorWithMultiplesWithinLimit() {
+        assertThat(new SumOfMultiples(10, new int[]{3, 5}).getSum())
+                .isEqualTo(23);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("each multiple is only counted once")
-    public void testEachMultipleIsOnlyCountedOnce() {
-
-        int[] set = {
-            3,
-            5
-        };
-        int output = new SumOfMultiples(100, set).getSum();
-        assertThat(output).isEqualTo(2318);
-
+    public void eachMultipleIsOnlyCountedOnce() {
+        assertThat(new SumOfMultiples(100, new int[]{3, 5}).getSum())
+                .isEqualTo(2318);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("a much larger limit")
-    public void testAMuchLargerLimit() {
-
-        int[] set = {
-            3,
-            5
-        };
-        int output = new SumOfMultiples(1000, set).getSum();
-        assertThat(output).isEqualTo(233168);
-
+    public void aMuchLargerLimit() {
+        assertThat(new SumOfMultiples(1000, new int[]{3, 5}).getSum())
+                .isEqualTo(233168);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("three factors")
-    public void testThreeFactors() {
-
-        int[] set = {
-            7,
-            13,
-            17
-        };
-        int output = new SumOfMultiples(20, set).getSum();
-        assertThat(output).isEqualTo(51);
-
+    public void threeFactors() {
+        assertThat(new SumOfMultiples(20, new int[]{7, 13, 17}).getSum())
+                .isEqualTo(51);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("factors not relatively prime")
-    public void testFactorsNotRelativelyPrime() {
-
-        int[] set = {
-            4,
-            6
-        };
-        int output = new SumOfMultiples(15, set).getSum();
-        assertThat(output).isEqualTo(30);
-
+    public void factorsNotRelativelyPrime() {
+        assertThat(new SumOfMultiples(15, new int[]{4, 6}).getSum())
+                .isEqualTo(30);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("some pairs of factors relatively prime and some not")
-    public void testSomePairsOfFactorsRelativelyPrimeAndSomeNot() {
-
-        int[] set = {
-            5,
-            6,
-            8
-        };
-        int output = new SumOfMultiples(150, set).getSum();
-        assertThat(output).isEqualTo(4419);
-
+    public void somePairsOfFactorsRelativelyPrimeAndSomeNot() {
+        assertThat(new SumOfMultiples(150, new int[]{5, 6, 8}).getSum())
+                .isEqualTo(4419);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("one factor is a multiple of another")
-    public void testOneFactorIsAMultipleOfAnother() {
-
-        int[] set = {
-            5,
-            25
-        };
-        int output = new SumOfMultiples(51, set).getSum();
-        assertThat(output).isEqualTo(275);
-
+    public void oneFactorIsAMultipleOfAnother() {
+        assertThat(new SumOfMultiples(51, new int[]{5, 25}).getSum())
+                .isEqualTo(275);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("much larger factors")
-    public void testMuchLargerFactors() {
-
-        int[] set = {
-            43,
-            47
-        };
-        int output = new SumOfMultiples(10000, set).getSum();
-        assertThat(output).isEqualTo(2203160);
-
+    public void muchLargerFactors() {
+        assertThat(new SumOfMultiples(10000, new int[]{43, 47}).getSum())
+                .isEqualTo(2203160);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("all numbers are multiples of 1")
-    public void testAllNumbersAreMultiplesOf1() {
-
-        int[] set = {
-            1
-        };
-        int output = new SumOfMultiples(100, set).getSum();
-        assertThat(output).isEqualTo(4950);
-
+    public void allNumbersAreMultiplesOf1() {
+        assertThat(new SumOfMultiples(100, new int[]{1}).getSum())
+                .isEqualTo(4950);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("no factors means an empty sum")
-    public void testNoFactorsMeanAnEmptySum() {
-
-        int[] set = {};
-        int output = new SumOfMultiples(10000, set).getSum();
-        assertThat(output).isEqualTo(0);
-
+    public void noFactorsMeansAnEmptySum() {
+        assertThat(new SumOfMultiples(10000, new int[]{}).getSum())
+                .isEqualTo(0);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("the only multiple of 0 is 0")
-    public void testSumOfMultiplesOfZeroIsZero() {
-
-        int[] set = {
-            0
-        };
-        int output = new SumOfMultiples(1, set).getSum();
-        assertThat(output).isEqualTo(0);
-
+    public void theOnlyMultipleOf0Is0() {
+        assertThat(new SumOfMultiples(1, new int[]{0}).getSum())
+                .isEqualTo(0);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("the factor 0 does not affect the sum of multiples of other factors")
-    public void testFactorZeroDoesNotAffectTheSumOfMultiplesOfOtherFactors() {
-
-        int[] set = {
-            3,
-            0
-        };
-        int output = new SumOfMultiples(4, set).getSum();
-        assertThat(output).isEqualTo(3);
-
+    public void theFactor0DoesNotAffectTheSumOfMultiplesOfOtherFactors() {
+        assertThat(new SumOfMultiples(4, new int[]{3, 0}).getSum())
+                .isEqualTo(3);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("solutions using include-exclude must extend to cardinality greater than 3")
-    public void testSolutionsUsingIncludeExcludeMustExtendToCardinalityGreater3() {
-
-        int[] set = {
-            2,
-            3,
-            5,
-            7,
-            11
-        };
-        int output = new SumOfMultiples(10000, set).getSum();
-        assertThat(output).isEqualTo(39614537);
-
+    public void solutionsUsingIncludeExcludeMustExtendToCardinalityGreaterThan3() {
+        assertThat(new SumOfMultiples(10000, new int[]{2, 3, 5, 7, 11}).getSum())
+                .isEqualTo(39614537);
     }
 
 }

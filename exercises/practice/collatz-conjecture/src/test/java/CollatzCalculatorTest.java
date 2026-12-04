@@ -7,50 +7,52 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 
 public class CollatzCalculatorTest {
 
-    private CollatzCalculator collatzCalculator = new CollatzCalculator();
-
     @Test
     @DisplayName("zero steps for one")
-    public void testZeroStepsRequiredWhenStartingFrom1() {
-        assertThat(collatzCalculator.computeStepCount(1)).isEqualTo(0);
+    public void zeroStepsForOne() {
+        assertThat(new CollatzCalculator().computeStepCount(1))
+                .isEqualTo(0);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("divide if even")
-    public void testCorrectNumberOfStepsWhenAllStepsAreDivisions() {
-        assertThat(collatzCalculator.computeStepCount(16)).isEqualTo(4);
+    public void divideIfEven() {
+        assertThat(new CollatzCalculator().computeStepCount(16))
+                .isEqualTo(4);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("even and odd steps")
-    public void testCorrectNumberOfStepsWhenBothStepTypesAreNeeded() {
-        assertThat(collatzCalculator.computeStepCount(12)).isEqualTo(9);
+    public void evenAndOddSteps() {
+        assertThat(new CollatzCalculator().computeStepCount(12))
+                .isEqualTo(9);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("large number of even and odd steps")
-    public void testAVeryLargeInput() {
-        assertThat(collatzCalculator.computeStepCount(1000000)).isEqualTo(152);
+    public void largeNumberOfEvenAndOddSteps() {
+        assertThat(new CollatzCalculator().computeStepCount(1000000))
+                .isEqualTo(152);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("zero is an error")
-    public void testZeroIsConsideredInvalidInput() {
+    public void zeroIsAnError() {
         assertThatExceptionOfType(IllegalArgumentException.class)
-                .isThrownBy(() -> collatzCalculator.computeStepCount(0))
+                .isThrownBy(() -> new CollatzCalculator().computeStepCount(0))
                 .withMessage("Only positive integers are allowed");
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("negative value is an error")
-    public void testNegativeIntegerIsConsideredInvalidInput() {
+    public void negativeValueIsAnError() {
         assertThatExceptionOfType(IllegalArgumentException.class)
-                .isThrownBy(() -> collatzCalculator.computeStepCount(-15))
+                .isThrownBy(() -> new CollatzCalculator().computeStepCount(-15))
                 .withMessage("Only positive integers are allowed");
     }
 

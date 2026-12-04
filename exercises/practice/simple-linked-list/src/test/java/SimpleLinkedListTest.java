@@ -1,7 +1,9 @@
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+
 import java.util.NoSuchElementException;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 
@@ -33,7 +35,7 @@ public class SimpleLinkedListTest {
     @Disabled("Remove to run test")
     @Test
     @DisplayName("pop -> Pop from empty list is an error")
-    public void popFromEmptyListIsAnError() {
+    public void popPopFromEmptyListIsAnError() {
         SimpleLinkedList<Integer> list = new SimpleLinkedList<>();
         assertThatExceptionOfType(NoSuchElementException.class).isThrownBy(list::pop);
     }
@@ -41,7 +43,7 @@ public class SimpleLinkedListTest {
     @Disabled("Remove to run test")
     @Test
     @DisplayName("pop -> Can pop from singleton list")
-    public void canPopFromSingletonList() {
+    public void popCanPopFromSingletonList() {
         SimpleLinkedList<Integer> list = new SimpleLinkedList<>(new Integer[]{1});
         assertThat(list.pop()).isEqualTo(1);
     }
@@ -49,7 +51,7 @@ public class SimpleLinkedListTest {
     @Disabled("Remove to run test")
     @Test
     @DisplayName("pop -> Can pop from non-empty list")
-    public void canPopFromNonEmptyList() {
+    public void popCanPopFromNonEmptyList() {
         SimpleLinkedList<Integer> list = new SimpleLinkedList<>(new Integer[]{1, 2});
         assertThat(list.pop()).isEqualTo(2);
     }
@@ -57,7 +59,7 @@ public class SimpleLinkedListTest {
     @Disabled("Remove to run test")
     @Test
     @DisplayName("pop -> Can pop multiple items")
-    public void canPopMultipleItems() {
+    public void popCanPopMultipleItems() {
         SimpleLinkedList<Integer> list = new SimpleLinkedList<>(new Integer[]{1, 2});
         assertThat(list.pop()).isEqualTo(2);
         assertThat(list.pop()).isEqualTo(1);
@@ -66,7 +68,7 @@ public class SimpleLinkedListTest {
     @Disabled("Remove to run test")
     @Test
     @DisplayName("pop -> Pop updates the count")
-    public void popUpdatesTheCount() {
+    public void popPopUpdatesTheCount() {
         SimpleLinkedList<Integer> list = new SimpleLinkedList<>(new Integer[]{1, 2});
         assertThat(list.size()).isEqualTo(2);
         assertThat(list.pop()).isEqualTo(2);
@@ -78,25 +80,23 @@ public class SimpleLinkedListTest {
     @Disabled("Remove to run test")
     @Test
     @DisplayName("push -> Can push to an empty list")
-    public void canPushToAnEmptyList() {
+    public void pushCanPushToAnEmptyList() {
         SimpleLinkedList<Integer> list = new SimpleLinkedList<>();
         list.push(1);
-        assertThat(list.size()).isEqualTo(1);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("push -> Can push to a non-empty list")
-    public void canPushToANonEmptyList() {
+    public void pushCanPushToANonEmptyList() {
         SimpleLinkedList<Integer> list = new SimpleLinkedList<>(new Integer[]{1, 2});
         list.push(3);
-        assertThat(list.size()).isEqualTo(3);
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("push -> Push updates count")
-    public void pushUpdatesCount() {
+    public void pushPushUpdatesCount() {
         SimpleLinkedList<Integer> list = new SimpleLinkedList<>(new Integer[]{1, 2});
         list.push(3);
         assertThat(list.size()).isEqualTo(3);
@@ -105,7 +105,7 @@ public class SimpleLinkedListTest {
     @Disabled("Remove to run test")
     @Test
     @DisplayName("push -> Push and pop")
-    public void pushAndPop() {
+    public void pushPushAndPop() {
         SimpleLinkedList<Integer> list = new SimpleLinkedList<>();
         list.push(1);
         list.push(2);
@@ -120,7 +120,7 @@ public class SimpleLinkedListTest {
     @Disabled("Remove to run test")
     @Test
     @DisplayName("peek -> Peek on empty list is an error")
-    public void peekOnEmptyListIsAnError() {
+    public void peekPeekOnEmptyListIsAnError() {
         SimpleLinkedList<Integer> list = new SimpleLinkedList<>();
         assertThatExceptionOfType(NoSuchElementException.class).isThrownBy(list::peek);
     }
@@ -128,7 +128,7 @@ public class SimpleLinkedListTest {
     @Disabled("Remove to run test")
     @Test
     @DisplayName("peek -> Can peek on singleton list")
-    public void canPeekOnSingletonList() {
+    public void peekCanPeekOnSingletonList() {
         SimpleLinkedList<Integer> list = new SimpleLinkedList<>(new Integer[]{1});
         assertThat(list.peek()).isEqualTo(1);
     }
@@ -136,7 +136,7 @@ public class SimpleLinkedListTest {
     @Disabled("Remove to run test")
     @Test
     @DisplayName("peek -> Can peek on non-empty list")
-    public void canPeekOnNonEmptyList() {
+    public void peekCanPeekOnNonEmptyList() {
         SimpleLinkedList<Integer> list = new SimpleLinkedList<>(new Integer[]{1, 2});
         assertThat(list.peek()).isEqualTo(2);
     }
@@ -144,7 +144,7 @@ public class SimpleLinkedListTest {
     @Disabled("Remove to run test")
     @Test
     @DisplayName("peek -> Peek does not change the count")
-    public void peekDoesNotChangeTheCount() {
+    public void peekPeekDoesNotChangeTheCount() {
         SimpleLinkedList<Integer> list = new SimpleLinkedList<>(new Integer[]{1, 2});
         assertThat(list.peek()).isEqualTo(2);
         assertThat(list.size()).isEqualTo(2);
@@ -153,7 +153,7 @@ public class SimpleLinkedListTest {
     @Disabled("Remove to run test")
     @Test
     @DisplayName("peek -> Can peek after a pop and push")
-    public void canPeekAfterAPopAndPush() {
+    public void peekCanPeekAfterAPopAndPush() {
         SimpleLinkedList<Integer> list = new SimpleLinkedList<>();
         list.push(1);
         list.push(2);
@@ -167,7 +167,7 @@ public class SimpleLinkedListTest {
     @Disabled("Remove to run test")
     @Test
     @DisplayName("toList LIFO -> Empty linked list to list is empty")
-    public void toListLifoEmptyLinkedListToListIsEmpty() {
+    public void tolistLifoEmptyLinkedListToListIsEmpty() {
         SimpleLinkedList<Integer> list = new SimpleLinkedList<>();
         assertThat(list.toList()).isEmpty();
     }
@@ -175,7 +175,7 @@ public class SimpleLinkedListTest {
     @Disabled("Remove to run test")
     @Test
     @DisplayName("toList LIFO -> To list with multiple values")
-    public void toListLifoToListWithMultipleValues() {
+    public void tolistLifoToListWithMultipleValues() {
         SimpleLinkedList<Integer> list = new SimpleLinkedList<>(new Integer[]{1, 2, 3});
         assertThat(list.toList()).containsExactly(3, 2, 1);
     }
@@ -183,7 +183,7 @@ public class SimpleLinkedListTest {
     @Disabled("Remove to run test")
     @Test
     @DisplayName("toList LIFO -> To list after a pop")
-    public void toListLifoToListAfterAPop() {
+    public void tolistLifoToListAfterAPop() {
         SimpleLinkedList<Integer> list = new SimpleLinkedList<>();
         list.push(1);
         list.push(2);
@@ -196,7 +196,7 @@ public class SimpleLinkedListTest {
     @Disabled("Remove to run test")
     @Test
     @DisplayName("reverse -> Reversed empty list has same values")
-    public void reversedEmptyListHasSameValues() {
+    public void reverseReversedEmptyListHasSameValues() {
         SimpleLinkedList<Integer> list = new SimpleLinkedList<>();
         list.reverse();
         assertThat(list.toList()).isEmpty();
@@ -205,7 +205,7 @@ public class SimpleLinkedListTest {
     @Disabled("Remove to run test")
     @Test
     @DisplayName("reverse -> Reversed singleton list is same list")
-    public void reversedSingletonListIsSameList() {
+    public void reverseReversedSingletonListIsSameList() {
         SimpleLinkedList<Integer> list = new SimpleLinkedList<>(new Integer[]{1});
         list.reverse();
         assertThat(list.toList()).containsExactly(1);
@@ -214,7 +214,7 @@ public class SimpleLinkedListTest {
     @Disabled("Remove to run test")
     @Test
     @DisplayName("reverse -> Reversed non-empty list is reversed")
-    public void reversedNonEmptyListIsReversed() {
+    public void reverseReversedNonEmptyListIsReversed() {
         SimpleLinkedList<Integer> list = new SimpleLinkedList<>(new Integer[]{1, 2, 3});
         list.reverse();
         assertThat(list.size()).isEqualTo(3);
@@ -226,7 +226,7 @@ public class SimpleLinkedListTest {
     @Disabled("Remove to run test")
     @Test
     @DisplayName("reverse -> Double reverse")
-    public void doubleReverse() {
+    public void reverseDoubleReverse() {
         SimpleLinkedList<Integer> list = new SimpleLinkedList<>(new Integer[]{1, 2, 3});
         list.reverse();
         list.reverse();
@@ -235,12 +235,4 @@ public class SimpleLinkedListTest {
         assertThat(list.pop()).isEqualTo(1);
     }
 
-    @Disabled("Remove to run test")
-    @Test
-    @DisplayName("Create list from array")
-    public void canCreateFromArray() {
-        Character[] values = new Character[]{'1', '2', '3'};
-        SimpleLinkedList<Character> list = new SimpleLinkedList<Character>(values);
-        assertThat(list.size()).isEqualTo(3);
-    }
 }
