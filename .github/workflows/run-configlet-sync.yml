@@ -9,7 +9,7 @@ jobs:
   call-gha-workflow:
     uses: exercism/github-actions/.github/workflows/configlet-sync.yml@main
 
-  create-sync-issues:
+  sync-tests:
     needs: call-gha-workflow
-    uses: ./.github/workflows/create-configlet-sync-issues.yml
+    uses: ./.github/workflows/sync-tests.yml
     secrets: inherit
