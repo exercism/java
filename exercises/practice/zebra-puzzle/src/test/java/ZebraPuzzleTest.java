@@ -10,6 +10,7 @@ public class ZebraPuzzleTest {
     @DisplayName("resident who drinks water")
     public void residentWhoDrinksWater() {
         ZebraPuzzle zebraPuzzle = new ZebraPuzzle();
+
         assertThat(zebraPuzzle.getWaterDrinker()).isEqualTo("Norwegian");
     }
 
@@ -18,6 +19,7 @@ public class ZebraPuzzleTest {
     @DisplayName("resident who owns zebra")
     public void residentWhoOwnsZebra() {
         ZebraPuzzle zebraPuzzle = new ZebraPuzzle();
+
         assertThat(zebraPuzzle.getZebraOwner()).isEqualTo("Japanese");
     }
 

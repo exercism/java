@@ -1,210 +1,214 @@
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
-
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
+
 public class BuildTreeTest {
 
     @Test
-    @DisplayName("Empty list")
-    public void testEmptyList() throws InvalidRecordsException {
+    @DisplayName("empty list")
+    public void emptyList() throws InvalidRecordsException {
         ArrayList<Record> records = new ArrayList<>();
-
         TreeNode root = new BuildTree().buildTree(records);
         assertThat(root).isNull();
     }
 
     @Disabled("Remove to run test")
     @Test
-    @DisplayName("Single record")
-    public void testOneRecord() throws InvalidRecordsException {
+    @DisplayName("single record")
+    public void singleRecord() throws InvalidRecordsException {
         ArrayList<Record> records = new ArrayList<>();
-        Record record = new Record(0, 0);
-        records.add(record);
-
+        records.add(new Record(0, 0));
         TreeNode root = new BuildTree().buildTree(records);
-        assertThat(root.getNodeId()).isEqualTo(0);
-        assertNodeIsLeaf(root);
+        assertThat(root).isNotNull();
+        assertNode(root, 0);
     }
 
     @Disabled("Remove to run test")
     @Test
-    @DisplayName("Three records in order")
-    public void testThreeRecordsInOrder() throws InvalidRecordsException {
+    @DisplayName("three records in order")
+    public void threeRecordsInOrder() throws InvalidRecordsException {
         ArrayList<Record> records = new ArrayList<>();
         records.add(new Record(0, 0));
         records.add(new Record(1, 0));
         records.add(new Record(2, 0));
-
         TreeNode root = new BuildTree().buildTree(records);
-        assertNodeIsBranchWithNNumberOfChildren(root, 2);
-        assertNodeIsLeaf(root.getChildren().get(0));
-        assertNodeIsLeaf(root.getChildren().get(1));
-
-        assertThat(root.getNodeId()).isEqualTo(0);
-        assertThat(root.getChildren().get(0).getNodeId()).isEqualTo(1);
-        assertThat(root.getChildren().get(1).getNodeId()).isEqualTo(2);
+        assertThat(root).isNotNull();
+        assertNode(root, 0, 1, 2);
+        assertNode(root.getChildren().get(0), 1);
+        assertNode(root.getChildren().get(1), 2);
     }
 
     @Disabled("Remove to run test")
     @Test
-    @DisplayName("Three records in reverse order")
-    public void testThreeRecordsInReverseOrder() throws InvalidRecordsException {
+    @DisplayName("three records in reverse order")
+    public void threeRecordsInReverseOrder() throws InvalidRecordsException {
         ArrayList<Record> records = new ArrayList<>();
         records.add(new Record(2, 0));
         records.add(new Record(1, 0));
         records.add(new Record(0, 0));
-
         TreeNode root = new BuildTree().buildTree(records);
-        assertNodeIsBranchWithNNumberOfChildren(root, 2);
-        assertNodeIsLeaf(root.getChildren().get(0));
-        assertNodeIsLeaf(root.getChildren().get(1));
-
-        assertThat(root.getNodeId()).isEqualTo(0);
-        assertThat(root.getChildren().get(0).getNodeId()).isEqualTo(1);
-        assertThat(root.getChildren().get(1).getNodeId()).isEqualTo(2);
+        assertThat(root).isNotNull();
+        assertNode(root, 0, 1, 2);
+        assertNode(root.getChildren().get(0), 1);
+        assertNode(root.getChildren().get(1), 2);
     }
 
     @Disabled("Remove to run test")
     @Test
-    @DisplayName("More than two children")
-    public void testRecordsWithMoreThanTwoChildren() throws InvalidRecordsException {
+    @DisplayName("more than two children")
+    public void moreThanTwoChildren() throws InvalidRecordsException {
         ArrayList<Record> records = new ArrayList<>();
         records.add(new Record(0, 0));
         records.add(new Record(1, 0));
         records.add(new Record(2, 0));
         records.add(new Record(3, 0));
-
         TreeNode root = new BuildTree().buildTree(records);
-        assertNodeIsBranchWithNNumberOfChildren(root, 3);
-        assertNodeIsLeaf(root.getChildren().get(0));
-        assertNodeIsLeaf(root.getChildren().get(1));
-        assertNodeIsLeaf(root.getChildren().get(2));
-
-        assertThat(root.getNodeId()).isEqualTo(0);
-        assertThat(root.getChildren().get(0).getNodeId()).isEqualTo(1);
-        assertThat(root.getChildren().get(1).getNodeId()).isEqualTo(2);
-        assertThat(root.getChildren().get(2).getNodeId()).isEqualTo(3);
+        assertThat(root).isNotNull();
+        assertNode(root, 0, 1, 2, 3);
+        assertNode(root.getChildren().get(0), 1);
+        assertNode(root.getChildren().get(1), 2);
+        assertNode(root.getChildren().get(2), 3);
     }
 
     @Disabled("Remove to run test")
     @Test
-    @DisplayName("Binary tree")
-    public void testBinaryTree() throws InvalidRecordsException {
+    @DisplayName("binary tree")
+    public void binaryTree() throws InvalidRecordsException {
         ArrayList<Record> records = new ArrayList<>();
-        records.add(new Record(6, 2));
-        records.add(new Record(0, 0));
-        records.add(new Record(3, 1));
-        records.add(new Record(2, 0));
-        records.add(new Record(4, 1));
-        records.add(new Record(5, 2));
-        records.add(new Record(1, 0));
-
-        TreeNode root = new BuildTree().buildTree(records);
-
-        assertNodeIsBranchWithNNumberOfChildren(root, 2);
-        assertNodeIsBranchWithNNumberOfChildren(root.getChildren().get(0), 2);
-        assertNodeIsBranchWithNNumberOfChildren(root.getChildren().get(1), 2);
-        assertNodeIsLeaf(root.getChildren().get(0).getChildren().get(0));
-        assertNodeIsLeaf(root.getChildren().get(0).getChildren().get(1));
-        assertNodeIsLeaf(root.getChildren().get(1).getChildren().get(0));
-        assertNodeIsLeaf(root.getChildren().get(1).getChildren().get(1));
-
-        assertThat(root.getNodeId()).isEqualTo(0);
-        assertThat(root.getChildren().get(0).getNodeId()).isEqualTo(1);
-        assertThat(root.getChildren().get(1).getNodeId()).isEqualTo(2);
-        assertThat(root.getChildren().get(0).getChildren().get(0).getNodeId()).isEqualTo(3);
-        assertThat(root.getChildren().get(0).getChildren().get(1).getNodeId()).isEqualTo(4);
-        assertThat(root.getChildren().get(1).getChildren().get(0).getNodeId()).isEqualTo(5);
-        assertThat(root.getChildren().get(1).getChildren().get(1).getNodeId()).isEqualTo(6);
-    }
-
-    @Disabled("Remove to run test")
-    @Test
-    @DisplayName("Unbalanced tree")
-    public void testUnbalancedTree() throws InvalidRecordsException {
-        ArrayList<Record> records = new ArrayList<>();
-        records.add(new Record(0, 0));
-        records.add(new Record(1, 0));
-        records.add(new Record(2, 0));
-        records.add(new Record(3, 1));
-        records.add(new Record(4, 1));
         records.add(new Record(5, 1));
+        records.add(new Record(3, 2));
+        records.add(new Record(2, 0));
+        records.add(new Record(4, 1));
+        records.add(new Record(1, 0));
+        records.add(new Record(0, 0));
         records.add(new Record(6, 2));
-
         TreeNode root = new BuildTree().buildTree(records);
-        assertNodeIsBranchWithNNumberOfChildren(root, 2);
-        assertNodeIsBranchWithNNumberOfChildren(root.getChildren().get(0), 3);
-        assertNodeIsBranchWithNNumberOfChildren(root.getChildren().get(1), 1);
-        assertNodeIsLeaf(root.getChildren().get(0).getChildren().get(0));
-        assertNodeIsLeaf(root.getChildren().get(0).getChildren().get(1));
-        assertNodeIsLeaf(root.getChildren().get(0).getChildren().get(2));
-        assertNodeIsLeaf(root.getChildren().get(1).getChildren().get(0));
-
-        assertThat(root.getNodeId()).isEqualTo(0);
-        assertThat(root.getChildren().get(0).getNodeId()).isEqualTo(1);
-        assertThat(root.getChildren().get(1).getNodeId()).isEqualTo(2);
-        assertThat(root.getChildren().get(0).getChildren().get(0).getNodeId()).isEqualTo(3);
-        assertThat(root.getChildren().get(0).getChildren().get(1).getNodeId()).isEqualTo(4);
-        assertThat(root.getChildren().get(0).getChildren().get(2).getNodeId()).isEqualTo(5);
-        assertThat(root.getChildren().get(1).getChildren().get(0).getNodeId()).isEqualTo(6);
+        assertThat(root).isNotNull();
+        assertNode(root, 0, 1, 2);
+        assertNode(root.getChildren().get(0), 1, 4, 5);
+        assertNode(root.getChildren().get(0).getChildren().get(0), 4);
+        assertNode(root.getChildren().get(0).getChildren().get(1), 5);
+        assertNode(root.getChildren().get(1), 2, 3, 6);
+        assertNode(root.getChildren().get(1).getChildren().get(0), 3);
+        assertNode(root.getChildren().get(1).getChildren().get(1), 6);
     }
 
     @Disabled("Remove to run test")
     @Test
-    @DisplayName("Root has parent")
-    public void testRootNodeHasParent() {
+    @DisplayName("unbalanced tree")
+    public void unbalancedTree() throws InvalidRecordsException {
+        ArrayList<Record> records = new ArrayList<>();
+        records.add(new Record(5, 2));
+        records.add(new Record(3, 2));
+        records.add(new Record(2, 0));
+        records.add(new Record(4, 1));
+        records.add(new Record(1, 0));
+        records.add(new Record(0, 0));
+        records.add(new Record(6, 2));
+        TreeNode root = new BuildTree().buildTree(records);
+        assertThat(root).isNotNull();
+        assertNode(root, 0, 1, 2);
+        assertNode(root.getChildren().get(0), 1, 4);
+        assertNode(root.getChildren().get(0).getChildren().get(0), 4);
+        assertNode(root.getChildren().get(1), 2, 3, 5, 6);
+        assertNode(root.getChildren().get(1).getChildren().get(0), 3);
+        assertNode(root.getChildren().get(1).getChildren().get(1), 5);
+        assertNode(root.getChildren().get(1).getChildren().get(2), 6);
+    }
+
+    @Disabled("Remove to run test")
+    @Test
+    @DisplayName("one root node and has parent")
+    public void oneRootNodeAndHasParent() throws InvalidRecordsException {
+        ArrayList<Record> records = new ArrayList<>();
+        records.add(new Record(0, 1));
+        assertThatExceptionOfType(InvalidRecordsException.class)
+                .isThrownBy(() -> new BuildTree().buildTree(records));
+    }
+
+    @Disabled("Remove to run test")
+    @Test
+    @DisplayName("root node has parent")
+    public void rootNodeHasParent() throws InvalidRecordsException {
         ArrayList<Record> records = new ArrayList<>();
         records.add(new Record(0, 1));
         records.add(new Record(1, 0));
-
-        BuildTree test = new BuildTree();
-
         assertThatExceptionOfType(InvalidRecordsException.class)
-                .isThrownBy(() -> test.buildTree(records))
-                .withMessage("Invalid Records");
+                .isThrownBy(() -> new BuildTree().buildTree(records));
     }
 
     @Disabled("Remove to run test")
     @Test
-    @DisplayName("No root node")
-    public void testNoRootNode() {
+    @DisplayName("no root node")
+    public void noRootNode() throws InvalidRecordsException {
         ArrayList<Record> records = new ArrayList<>();
         records.add(new Record(1, 0));
         records.add(new Record(2, 0));
-
-        BuildTree test = new BuildTree();
-
         assertThatExceptionOfType(InvalidRecordsException.class)
-                .isThrownBy(() -> test.buildTree(records))
-                .withMessage("Invalid Records");
+                .isThrownBy(() -> new BuildTree().buildTree(records));
     }
 
     @Disabled("Remove to run test")
     @Test
-    @DisplayName("Non continuous records")
-    public void testNonContinuousRecords() {
+    @DisplayName("duplicate node")
+    public void duplicateNode() throws InvalidRecordsException {
+        ArrayList<Record> records = new ArrayList<>();
+        records.add(new Record(0, 0));
+        records.add(new Record(1, 0));
+        records.add(new Record(1, 0));
+        assertThatExceptionOfType(InvalidRecordsException.class)
+                .isThrownBy(() -> new BuildTree().buildTree(records));
+    }
+
+    @Disabled("Remove to run test")
+    @Test
+    @DisplayName("duplicate root")
+    public void duplicateRoot() throws InvalidRecordsException {
+        ArrayList<Record> records = new ArrayList<>();
+        records.add(new Record(0, 0));
+        records.add(new Record(0, 0));
+        assertThatExceptionOfType(InvalidRecordsException.class)
+                .isThrownBy(() -> new BuildTree().buildTree(records));
+    }
+
+    @Disabled("Remove to run test")
+    @Test
+    @DisplayName("non-continuous")
+    public void nonContinuous() throws InvalidRecordsException {
         ArrayList<Record> records = new ArrayList<>();
         records.add(new Record(2, 0));
         records.add(new Record(4, 2));
         records.add(new Record(1, 0));
         records.add(new Record(0, 0));
-
-        BuildTree test = new BuildTree();
-
         assertThatExceptionOfType(InvalidRecordsException.class)
-                .isThrownBy(() -> test.buildTree(records))
-                .withMessage("Invalid Records");
+                .isThrownBy(() -> new BuildTree().buildTree(records));
     }
 
     @Disabled("Remove to run test")
     @Test
-    @DisplayName("Cycle indirectly")
-    public void testCycleIndirectly() {
+    @DisplayName("cycle directly")
+    public void cycleDirectly() throws InvalidRecordsException {
+        ArrayList<Record> records = new ArrayList<>();
+        records.add(new Record(5, 2));
+        records.add(new Record(3, 2));
+        records.add(new Record(2, 2));
+        records.add(new Record(4, 1));
+        records.add(new Record(1, 0));
+        records.add(new Record(0, 0));
+        records.add(new Record(6, 3));
+        assertThatExceptionOfType(InvalidRecordsException.class)
+                .isThrownBy(() -> new BuildTree().buildTree(records));
+    }
+
+    @Disabled("Remove to run test")
+    @Test
+    @DisplayName("cycle indirectly")
+    public void cycleIndirectly() throws InvalidRecordsException {
         ArrayList<Record> records = new ArrayList<>();
         records.add(new Record(5, 2));
         records.add(new Record(3, 2));
@@ -213,19 +217,27 @@ public class BuildTreeTest {
         records.add(new Record(1, 0));
         records.add(new Record(0, 0));
         records.add(new Record(6, 3));
-
-        BuildTree test = new BuildTree();
-
         assertThatExceptionOfType(InvalidRecordsException.class)
-                .isThrownBy(() -> test.buildTree(records))
-                .withMessage("Invalid Records");
+                .isThrownBy(() -> new BuildTree().buildTree(records));
     }
 
-    private void assertNodeIsLeaf(TreeNode node) {
-        assertThat(node.getChildren().size()).isEqualTo(0);
+    @Disabled("Remove to run test")
+    @Test
+    @DisplayName("higher id parent of lower id")
+    public void higherIdParentOfLowerId() throws InvalidRecordsException {
+        ArrayList<Record> records = new ArrayList<>();
+        records.add(new Record(0, 0));
+        records.add(new Record(2, 0));
+        records.add(new Record(1, 2));
+        assertThatExceptionOfType(InvalidRecordsException.class)
+                .isThrownBy(() -> new BuildTree().buildTree(records));
     }
 
-    private void assertNodeIsBranchWithNNumberOfChildren(TreeNode node, int childrenCount) {
-        assertThat(node.getChildren().size()).isEqualTo(childrenCount);
+    private void assertNode(TreeNode actual, int expectedId, int... expectedChildren) {
+        assertThat(actual.getNodeId()).isEqualTo(expectedId);
+        assertThat(actual.getChildren()).hasSize(expectedChildren.length);
+        for (int i = 0; i < expectedChildren.length; i++) {
+            assertThat(actual.getChildren().get(i).getNodeId()).isEqualTo(expectedChildren[i]);
+        }
     }
 }

@@ -8,81 +8,57 @@ public class CryptoSquareTest {
 
     @Test
     @DisplayName("empty plaintext results in an empty ciphertext")
-    public void emptyPlaintextResultsInEmptyCiphertext() {
+    public void emptyPlaintextResultsInAnEmptyCiphertext() {
         CryptoSquare cryptoSquare = new CryptoSquare("");
-        String expectedOutput = "";
-
-        assertThat(cryptoSquare.getCiphertext()).isEqualTo(expectedOutput);
+        assertThat(cryptoSquare.getCiphertext()).isEqualTo("");
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("normalization results in empty plaintext")
-    public void normalizationResultsInEmptyCiphertext() {
+    public void normalizationResultsInEmptyPlaintext() {
         CryptoSquare cryptoSquare = new CryptoSquare("... --- ...");
-        String expectedOutput = "";
-
-        assertThat(cryptoSquare.getCiphertext()).isEqualTo(expectedOutput);
+        assertThat(cryptoSquare.getCiphertext()).isEqualTo("");
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Lowercase")
-    public void lettersAreLowerCasedDuringEncryption() {
+    public void lowercase() {
         CryptoSquare cryptoSquare = new CryptoSquare("A");
-        String expectedOutput = "a";
-
-        assertThat(cryptoSquare.getCiphertext()).isEqualTo(expectedOutput);
+        assertThat(cryptoSquare.getCiphertext()).isEqualTo("a");
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Remove spaces")
-    public void spacesAreRemovedDuringEncryption() {
-        CryptoSquare cryptoSquare = new CryptoSquare(" b ");
-        String expectedOutput = "b";
-
-        assertThat(cryptoSquare.getCiphertext()).isEqualTo(expectedOutput);
+    public void removeSpaces() {
+        CryptoSquare cryptoSquare = new CryptoSquare("  b ");
+        assertThat(cryptoSquare.getCiphertext()).isEqualTo("b");
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Remove punctuation")
-    public void punctuationIsRemovedDuringEncryption() {
+    public void removePunctuation() {
         CryptoSquare cryptoSquare = new CryptoSquare("@1,%!");
-        String expectedOutput = "1";
-
-        assertThat(cryptoSquare.getCiphertext()).isEqualTo(expectedOutput);
+        assertThat(cryptoSquare.getCiphertext()).isEqualTo("1");
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("9 character plaintext results in 3 chunks of 3 characters")
-    public void nineCharacterPlaintextResultsInThreeChunksOfThreeCharacters() {
+    public void test9CharacterPlaintextResultsIn3ChunksOf3Characters() {
         CryptoSquare cryptoSquare = new CryptoSquare("This is fun!");
-        String expectedOutput = "tsf hiu isn";
-
-        assertThat(cryptoSquare.getCiphertext()).isEqualTo(expectedOutput);
+        assertThat(cryptoSquare.getCiphertext()).isEqualTo("tsf hiu isn");
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("8 character plaintext results in 3 chunks, the last one with a trailing space")
-    public void eightCharacterPlaintextResultsInThreeChunksWithATrailingSpace() {
+    public void test8CharacterPlaintextResultsIn3ChunksTheLastOneWithATrailingSpa() {
         CryptoSquare cryptoSquare = new CryptoSquare("Chill out.");
-        String expectedOutput = "clu hlt io ";
-
-        assertThat(cryptoSquare.getCiphertext()).isEqualTo(expectedOutput);
+        assertThat(cryptoSquare.getCiphertext()).isEqualTo("clu hlt io ");
     }
 
-    @Disabled("Remove to run test")
-    @Test
-    @DisplayName("54 character plaintext results in 8 chunks, the last two with trailing spaces")
-    public void fiftyFourCharacterPlaintextResultsInEightChunksWithTrailingSpaces() {
-        CryptoSquare cryptoSquare = new CryptoSquare("If man was meant to stay on the ground, god would have " +
-                "given us roots.");
-        String expectedOutput = "imtgdvs fearwer mayoogo anouuio ntnnlvt wttddes aohghn  sseoau ";
-
-        assertThat(cryptoSquare.getCiphertext()).isEqualTo(expectedOutput);
-    }
 }

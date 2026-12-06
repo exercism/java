@@ -8,163 +8,162 @@ public class BracketCheckerTest {
 
     @Test
     @DisplayName("paired square brackets")
-    public void testPairedSquareBrackets() {
-        BracketChecker bracketChecker = new BracketChecker("[]");
-        assertThat(bracketChecker.areBracketsMatchedAndNestedCorrectly()).isTrue();
+    public void pairedSquareBrackets() {
+        assertThat(new BracketChecker("[]").areBracketsMatchedAndNestedCorrectly())
+                .isTrue();
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("empty string")
-    public void testEmptyString() {
-        BracketChecker bracketChecker = new BracketChecker("");
-        assertThat(bracketChecker.areBracketsMatchedAndNestedCorrectly()).isTrue();
+    public void emptyString() {
+        assertThat(new BracketChecker("").areBracketsMatchedAndNestedCorrectly())
+                .isTrue();
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("unpaired brackets")
-    public void testUnpairedBrackets() {
-        BracketChecker bracketChecker = new BracketChecker("[[");
-        assertThat(bracketChecker.areBracketsMatchedAndNestedCorrectly()).isFalse();
+    public void unpairedBrackets() {
+        assertThat(new BracketChecker("[[").areBracketsMatchedAndNestedCorrectly())
+                .isFalse();
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("wrong ordered brackets")
-    public void testWrongOrderedBrackets() {
-        BracketChecker bracketChecker = new BracketChecker("}{");
-        assertThat(bracketChecker.areBracketsMatchedAndNestedCorrectly()).isFalse();
+    public void wrongOrderedBrackets() {
+        assertThat(new BracketChecker("}{").areBracketsMatchedAndNestedCorrectly())
+                .isFalse();
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("wrong closing bracket")
-    public void testWrongClosingBracket() {
-        BracketChecker bracketChecker = new BracketChecker("{]");
-        assertThat(bracketChecker.areBracketsMatchedAndNestedCorrectly()).isFalse();
+    public void wrongClosingBracket() {
+        assertThat(new BracketChecker("{]").areBracketsMatchedAndNestedCorrectly())
+                .isFalse();
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("paired with whitespace")
-    public void testPairedWithWhitespace() {
-        BracketChecker bracketChecker = new BracketChecker("{ }");
-        assertThat(bracketChecker.areBracketsMatchedAndNestedCorrectly()).isTrue();
+    public void pairedWithWhitespace() {
+        assertThat(new BracketChecker("{ }").areBracketsMatchedAndNestedCorrectly())
+                .isTrue();
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("partially paired brackets")
-    public void testPartiallyPairedBrackets() {
-        BracketChecker bracketChecker = new BracketChecker("{[])");
-        assertThat(bracketChecker.areBracketsMatchedAndNestedCorrectly()).isFalse();
+    public void partiallyPairedBrackets() {
+        assertThat(new BracketChecker("{[])").areBracketsMatchedAndNestedCorrectly())
+                .isFalse();
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("simple nested brackets")
-    public void testSimpleNestedBrackets() {
-        BracketChecker bracketChecker = new BracketChecker("{[]}");
-        assertThat(bracketChecker.areBracketsMatchedAndNestedCorrectly()).isTrue();
+    public void simpleNestedBrackets() {
+        assertThat(new BracketChecker("{[]}").areBracketsMatchedAndNestedCorrectly())
+                .isTrue();
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("several paired brackets")
-    public void testSeveralPairedBrackets() {
-        BracketChecker bracketChecker = new BracketChecker("{}[]");
-        assertThat(bracketChecker.areBracketsMatchedAndNestedCorrectly()).isTrue();
+    public void severalPairedBrackets() {
+        assertThat(new BracketChecker("{}[]").areBracketsMatchedAndNestedCorrectly())
+                .isTrue();
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("paired and nested brackets")
-    public void testPairedAndNestedBrackets() {
-        BracketChecker bracketChecker = new BracketChecker("([{}({}[])])");
-        assertThat(bracketChecker.areBracketsMatchedAndNestedCorrectly()).isTrue();
+    public void pairedAndNestedBrackets() {
+        assertThat(new BracketChecker("([{}({}[])])").areBracketsMatchedAndNestedCorrectly())
+                .isTrue();
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("unopened closing brackets")
-    public void testUnopenedClosingBracket() {
-        BracketChecker bracketChecker = new BracketChecker("{[)][]}");
-        assertThat(bracketChecker.areBracketsMatchedAndNestedCorrectly()).isFalse();
+    public void unopenedClosingBrackets() {
+        assertThat(new BracketChecker("{[)][]}").areBracketsMatchedAndNestedCorrectly())
+                .isFalse();
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("unpaired and nested brackets")
-    public void testUnpairedAndNestedBrackets() {
-        BracketChecker bracketChecker = new BracketChecker("([{])");
-        assertThat(bracketChecker.areBracketsMatchedAndNestedCorrectly()).isFalse();
+    public void unpairedAndNestedBrackets() {
+        assertThat(new BracketChecker("([{])").areBracketsMatchedAndNestedCorrectly())
+                .isFalse();
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("paired and wrong nested brackets")
-    public void testPairedAndWrongNestedBrackets() {
-        BracketChecker bracketChecker = new BracketChecker("[({]})");
-        assertThat(bracketChecker.areBracketsMatchedAndNestedCorrectly()).isFalse();
+    public void pairedAndWrongNestedBrackets() {
+        assertThat(new BracketChecker("[({]})").areBracketsMatchedAndNestedCorrectly())
+                .isFalse();
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("paired and wrong nested brackets but innermost are correct")
-    public void testPairedAndWrongNestedBracketsButInnermostAreCorrect() {
-        BracketChecker bracketChecker = new BracketChecker("[({}])");
-        assertThat(bracketChecker.areBracketsMatchedAndNestedCorrectly()).isFalse();
+    public void pairedAndWrongNestedBracketsButInnermostAreCorrect() {
+        assertThat(new BracketChecker("[({}])").areBracketsMatchedAndNestedCorrectly())
+                .isFalse();
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("paired and incomplete brackets")
-    public void testPairedAndIncompleteBrackets() {
-        BracketChecker bracketChecker = new BracketChecker("{}[");
-        assertThat(bracketChecker.areBracketsMatchedAndNestedCorrectly()).isFalse();
+    public void pairedAndIncompleteBrackets() {
+        assertThat(new BracketChecker("{}[").areBracketsMatchedAndNestedCorrectly())
+                .isFalse();
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("too many closing brackets")
-    public void testTooManyClosingBrackets() {
-        BracketChecker bracketChecker = new BracketChecker("[]]");
-        assertThat(bracketChecker.areBracketsMatchedAndNestedCorrectly()).isFalse();
+    public void tooManyClosingBrackets() {
+        assertThat(new BracketChecker("[]]").areBracketsMatchedAndNestedCorrectly())
+                .isFalse();
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("early unexpected brackets")
-    public void testEarlyUnexpectedBrackets() {
-        BracketChecker bracketChecker = new BracketChecker(")()");
-        assertThat(bracketChecker.areBracketsMatchedAndNestedCorrectly()).isFalse();
+    public void earlyUnexpectedBrackets() {
+        assertThat(new BracketChecker(")()").areBracketsMatchedAndNestedCorrectly())
+                .isFalse();
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("early mismatched brackets")
-    public void testEarlyMismatchedBrackets() {
-        BracketChecker bracketChecker = new BracketChecker("{)()");
-        assertThat(bracketChecker.areBracketsMatchedAndNestedCorrectly()).isFalse();
+    public void earlyMismatchedBrackets() {
+        assertThat(new BracketChecker("{)()").areBracketsMatchedAndNestedCorrectly())
+                .isFalse();
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("math expression")
-    public void testMathExpression() {
-        BracketChecker bracketChecker = new BracketChecker("(((185 + 223.85) * 15) - 543)/2");
-        assertThat(bracketChecker.areBracketsMatchedAndNestedCorrectly()).isTrue();
+    public void mathExpression() {
+        assertThat(new BracketChecker("(((185 + 223.85) * 15) - 543)/2").areBracketsMatchedAndNestedCorrectly())
+                .isTrue();
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("complex latex expression")
-    public void testComplexLatexExpression() {
-        BracketChecker bracketChecker = new BracketChecker(
-                "\\left(\\begin{array}{cc} \\frac{1}{3} & x\\\\ \\mathrm{e}^{x} &... x^2 \\end{array}\\right)");
-
-        assertThat(bracketChecker.areBracketsMatchedAndNestedCorrectly()).isTrue();
+    public void complexLatexExpression() {
+        assertThat(new BracketChecker("\\left(\\begin{array}{cc} \\frac{1}{3} & x\\\\ \\mathrm{e}^{x} "
+                        + "&... x^2 \\end{array}\\right)").areBracketsMatchedAndNestedCorrectly())
+                .isTrue();
     }
 
 }

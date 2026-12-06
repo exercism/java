@@ -3,6 +3,8 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 
@@ -17,199 +19,223 @@ public class ProteinTranslatorTest {
 
     @Test
     @DisplayName("Empty RNA sequence results in no proteins")
-    public void testEmptyRnaSequenceResultInNoproteins() {
-        assertThat(proteinTranslator.translate("")).isEmpty();
+    public void emptyRnaSequenceResultsInNoProteins() {
+        assertThat(proteinTranslator.translate(""))
+                .isEqualTo(List.of());
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Methionine RNA sequence")
-    public void testMethionineRnaSequence() {
-        assertThat(proteinTranslator.translate("AUG")).containsExactly("Methionine");
+    public void methionineRnaSequence() {
+        assertThat(proteinTranslator.translate("AUG"))
+                .isEqualTo(List.of("Methionine"));
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Phenylalanine RNA sequence 1")
-    public void testPhenylalanineRnaSequence1() {
-        assertThat(proteinTranslator.translate("UUU")).containsExactly("Phenylalanine");
+    public void phenylalanineRnaSequence1() {
+        assertThat(proteinTranslator.translate("UUU"))
+                .isEqualTo(List.of("Phenylalanine"));
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Phenylalanine RNA sequence 2")
-    public void testPhenylalanineRnaSequence2() {
-        assertThat(proteinTranslator.translate("UUC")).containsExactly("Phenylalanine");
+    public void phenylalanineRnaSequence2() {
+        assertThat(proteinTranslator.translate("UUC"))
+                .isEqualTo(List.of("Phenylalanine"));
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Leucine RNA sequence 1")
-    public void testLeucineRnaSequence1() {
-        assertThat(proteinTranslator.translate("UUA")).containsExactly("Leucine");
+    public void leucineRnaSequence1() {
+        assertThat(proteinTranslator.translate("UUA"))
+                .isEqualTo(List.of("Leucine"));
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Leucine RNA sequence 2")
-    public void testLeucineRnaSequence2() {
-        assertThat(proteinTranslator.translate("UUG")).containsExactly("Leucine");
+    public void leucineRnaSequence2() {
+        assertThat(proteinTranslator.translate("UUG"))
+                .isEqualTo(List.of("Leucine"));
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Serine RNA sequence 1")
-    public void testSerineRnaSequence1() {
-        assertThat(proteinTranslator.translate("UCU")).containsExactly("Serine");
+    public void serineRnaSequence1() {
+        assertThat(proteinTranslator.translate("UCU"))
+                .isEqualTo(List.of("Serine"));
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Serine RNA sequence 2")
-    public void testSerineRnaSequence2() {
-        assertThat(proteinTranslator.translate("UCC")).containsExactly("Serine");
+    public void serineRnaSequence2() {
+        assertThat(proteinTranslator.translate("UCC"))
+                .isEqualTo(List.of("Serine"));
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Serine RNA sequence 3")
-    public void testSerineRnaSequence3() {
-        assertThat(proteinTranslator.translate("UCA")).containsExactly("Serine");
+    public void serineRnaSequence3() {
+        assertThat(proteinTranslator.translate("UCA"))
+                .isEqualTo(List.of("Serine"));
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Serine RNA sequence 4")
-    public void testSerineRnaSequence4() {
-        assertThat(proteinTranslator.translate("UCG")).containsExactly("Serine");
+    public void serineRnaSequence4() {
+        assertThat(proteinTranslator.translate("UCG"))
+                .isEqualTo(List.of("Serine"));
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Tyrosine RNA sequence 1")
-    public void testTyrosineRnaSequence1() {
-        assertThat(proteinTranslator.translate("UAU")).containsExactly("Tyrosine");
+    public void tyrosineRnaSequence1() {
+        assertThat(proteinTranslator.translate("UAU"))
+                .isEqualTo(List.of("Tyrosine"));
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Tyrosine RNA sequence 2")
-    public void testTyrosineRnaSequence2() {
-        assertThat(proteinTranslator.translate("UAC")).containsExactly("Tyrosine");
+    public void tyrosineRnaSequence2() {
+        assertThat(proteinTranslator.translate("UAC"))
+                .isEqualTo(List.of("Tyrosine"));
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Cysteine RNA sequence 1")
-    public void testCysteineRnaSequence1() {
-        assertThat(proteinTranslator.translate("UGU")).containsExactly("Cysteine");
+    public void cysteineRnaSequence1() {
+        assertThat(proteinTranslator.translate("UGU"))
+                .isEqualTo(List.of("Cysteine"));
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Cysteine RNA sequence 2")
-    public void testCysteineRnaSequence2() {
-        assertThat(proteinTranslator.translate("UGC")).containsExactly("Cysteine");
+    public void cysteineRnaSequence2() {
+        assertThat(proteinTranslator.translate("UGC"))
+                .isEqualTo(List.of("Cysteine"));
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Tryptophan RNA sequence")
-    public void testTryptophanRnaSequence1() {
-        assertThat(proteinTranslator.translate("UGG")).containsExactly("Tryptophan");
+    public void tryptophanRnaSequence() {
+        assertThat(proteinTranslator.translate("UGG"))
+                .isEqualTo(List.of("Tryptophan"));
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("STOP codon RNA sequence 1")
-    public void testStopRnaSequence1() {
-        assertThat(proteinTranslator.translate("UAA")).isEmpty();
+    public void stopCodonRnaSequence1() {
+        assertThat(proteinTranslator.translate("UAA"))
+                .isEqualTo(List.of());
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("STOP codon RNA sequence 2")
-    public void testStopRnaSequence2() {
-        assertThat(proteinTranslator.translate("UAG")).isEmpty();
+    public void stopCodonRnaSequence2() {
+        assertThat(proteinTranslator.translate("UAG"))
+                .isEqualTo(List.of());
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("STOP codon RNA sequence 3")
-    public void testStopRnaSequence3() {
-        assertThat(proteinTranslator.translate("UGA")).isEmpty();
+    public void stopCodonRnaSequence3() {
+        assertThat(proteinTranslator.translate("UGA"))
+                .isEqualTo(List.of());
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Sequence of two protein codons translates into proteins")
-    public void testSequenceOfTwoProteinCodonsTranslatesIntoProteins() {
-        assertThat(proteinTranslator.translate("UUUUUU")).containsExactly("Phenylalanine", "Phenylalanine");
+    public void sequenceOfTwoProteinCodonsTranslatesIntoProteins() {
+        assertThat(proteinTranslator.translate("UUUUUU"))
+                .isEqualTo(List.of("Phenylalanine", "Phenylalanine"));
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Sequence of two different protein codons translates into proteins")
-    public void testSequenceOfTwoDifferentProteinCodonsTranslatesIntoProteins() {
-        assertThat(proteinTranslator.translate("UUAUUG")).containsExactly("Leucine", "Leucine");
+    public void sequenceOfTwoDifferentProteinCodonsTranslatesIntoProteins() {
+        assertThat(proteinTranslator.translate("UUAUUG"))
+                .isEqualTo(List.of("Leucine", "Leucine"));
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Translate RNA strand into correct protein list")
-    public void testTranslationOfRnaToProteinList() {
+    public void translateRnaStrandIntoCorrectProteinList() {
         assertThat(proteinTranslator.translate("AUGUUUUGG"))
-                .containsExactly("Methionine", "Phenylalanine", "Tryptophan");
+                .isEqualTo(List.of("Methionine", "Phenylalanine", "Tryptophan"));
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Translation stops if STOP codon at beginning of sequence")
-    public void testTranslationStopsIfStopCodonAtBeginning() {
-        assertThat(proteinTranslator.translate("UAGUGG")).isEmpty();
+    public void translationStopsIfStopCodonAtBeginningOfSequence() {
+        assertThat(proteinTranslator.translate("UAGUGG"))
+                .isEqualTo(List.of());
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Translation stops if STOP codon at end of two-codon sequence")
-    public void testTranslationStopsIfStopCodonAtEnd1() {
-        assertThat(proteinTranslator.translate("UGGUAG")).containsExactly("Tryptophan");
+    public void translationStopsIfStopCodonAtEndOfTwoCodonSequence() {
+        assertThat(proteinTranslator.translate("UGGUAG"))
+                .isEqualTo(List.of("Tryptophan"));
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Translation stops if STOP codon at end of three-codon sequence")
-    public void testTranslationStopsIfStopCodonAtEnd2() {
-        assertThat(proteinTranslator.translate("AUGUUUUAA")).containsExactly("Methionine", "Phenylalanine");
+    public void translationStopsIfStopCodonAtEndOfThreeCodonSequence() {
+        assertThat(proteinTranslator.translate("AUGUUUUAA"))
+                .isEqualTo(List.of("Methionine", "Phenylalanine"));
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Translation stops if STOP codon in middle of three-codon sequence")
-    public void testTranslationStopsIfStopCodonInMiddle1() {
-        assertThat(proteinTranslator.translate("UGGUAGUGG")).containsExactly("Tryptophan");
+    public void translationStopsIfStopCodonInMiddleOfThreeCodonSequence() {
+        assertThat(proteinTranslator.translate("UGGUAGUGG"))
+                .isEqualTo(List.of("Tryptophan"));
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Translation stops if STOP codon in middle of six-codon sequence")
-    public void testTranslationStopsIfStopCodonInMiddle2() {
+    public void translationStopsIfStopCodonInMiddleOfSixCodonSequence() {
         assertThat(proteinTranslator.translate("UGGUGUUAUUAAUGGUUU"))
-                .containsExactly("Tryptophan", "Cysteine", "Tyrosine");
+                .isEqualTo(List.of("Tryptophan", "Cysteine", "Tyrosine"));
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Sequence of two non-STOP codons does not translate to a STOP codon")
-    public void testSequenceOfTwoNonStopCodonsDoNotTranslateToAStopCodon() {
+    public void sequenceOfTwoNonStopCodonsDoesNotTranslateToAStopCodon() {
         assertThat(proteinTranslator.translate("AUGAUG"))
-                .containsExactly("Methionine", "Methionine");
+                .isEqualTo(List.of("Methionine", "Methionine"));
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Non-existing codon can't translate")
-    public void testNonExistingCodonCantTranslate() {
+    public void nonExistingCodonCanTTranslate() {
         assertThatExceptionOfType(IllegalArgumentException.class)
                 .isThrownBy(() -> proteinTranslator.translate("AAA"))
                 .withMessage("Invalid codon");
@@ -218,7 +244,7 @@ public class ProteinTranslatorTest {
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Unknown amino acids, not part of a codon, can't translate")
-    public void testUnknownAminoAcidsNotPartOfACodonCantTranslate() {
+    public void unknownAminoAcidsNotPartOfACodonCanTTranslate() {
         assertThatExceptionOfType(IllegalArgumentException.class)
                 .isThrownBy(() -> proteinTranslator.translate("XYZ"))
                 .withMessage("Invalid codon");
@@ -227,7 +253,7 @@ public class ProteinTranslatorTest {
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Incomplete RNA sequence can't translate")
-    public void testIncompleteRnaSequenceCantTranslate() {
+    public void incompleteRnaSequenceCanTTranslate() {
         assertThatExceptionOfType(IllegalArgumentException.class)
                 .isThrownBy(() -> proteinTranslator.translate("AUGU"))
                 .withMessage("Invalid codon");
@@ -236,7 +262,9 @@ public class ProteinTranslatorTest {
     @Disabled("Remove to run test")
     @Test
     @DisplayName("Incomplete RNA sequence can translate if valid until a STOP codon")
-    public void testIncompleteRnaSequenceCanTranslateIfValidUntilAStopCodon() {
-        assertThat(proteinTranslator.translate("UUCUUCUAAUGGU")).containsExactly("Phenylalanine", "Phenylalanine");
+    public void incompleteRnaSequenceCanTranslateIfValidUntilAStopCodon() {
+        assertThat(proteinTranslator.translate("UUCUUCUAAUGGU"))
+                .isEqualTo(List.of("Phenylalanine", "Phenylalanine"));
     }
+
 }

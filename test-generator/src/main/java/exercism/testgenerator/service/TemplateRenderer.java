@@ -2270,11 +2270,16 @@ public class TemplateRenderer {
             java.util.List<String> lines = new java.util.ArrayList<>();
             lines.add("CircularBuffer<Integer> buffer = new CircularBuffer<>(" + capacity + ");");
 
-            if (ops.isArray()) {
+            if (ops.isArray() && !ops.isEmpty()) {
+                lines.add("");
+                boolean prevWasException = false;
                 for (JsonNode op : ops) {
                     String operation = op.path("operation").asText();
                     boolean shouldSucceed = op.path("should_succeed").asBoolean(true);
-                    lines.add("");
+                    boolean isException = ("write".equals(operation) || "read".equals(operation)) && !shouldSucceed;
+                    if ((isException && lines.size() > 2) || prevWasException) {
+                        lines.add("");
+                    }
                     switch (operation) {
                         case "write" -> {
                             int item = op.path("item").asInt();
@@ -2304,6 +2309,7 @@ public class TemplateRenderer {
                             lines.add("buffer.clear();");
                         }
                     }
+                    prevWasException = isException;
                 }
             }
             return String.join("\n        ", lines);
@@ -3495,18 +3501,31 @@ public class TemplateRenderer {
             String trimmed = line.trim();
 
             if (trimmed.isEmpty()) {
-                if (prevWasAnnotation) {
-                    int nextIdx = i + 1;
-                    while (nextIdx < lines.length && lines[nextIdx].trim().isEmpty()) {
-                        nextIdx++;
+                int nextIdx = i + 1;
+                while (nextIdx < lines.length && lines[nextIdx].trim().isEmpty()) {
+                    nextIdx++;
+                }
+
+                if (!result.isEmpty()) {
+                    String prevLine = result.get(result.size() - 1);
+                    String prevTrimmed = prevLine.trim();
+                    if (!prevTrimmed.isEmpty() && Character.isWhitespace(prevLine.charAt(0))
+                            && prevTrimmed.endsWith("{")) {
+                        continue;
                     }
-                    if (nextIdx < lines.length) {
-                        String nextTrimmed = lines[nextIdx].trim();
-                        if (nextTrimmed.startsWith("@") || nextTrimmed.startsWith("public ")
-                                || nextTrimmed.startsWith("void ") || nextTrimmed.startsWith("private ")
-                                || nextTrimmed.startsWith("protected ") || nextTrimmed.startsWith("default ")) {
-                            continue;
-                        }
+                }
+
+                if (nextIdx < lines.length) {
+                    String nextLine = lines[nextIdx];
+                    String nextTrimmed = nextLine.trim();
+                    if (!nextTrimmed.isEmpty() && Character.isWhitespace(nextLine.charAt(0))
+                            && nextTrimmed.startsWith("}")) {
+                        continue;
+                    }
+                    if (prevWasAnnotation && (nextTrimmed.startsWith("@") || nextTrimmed.startsWith("public ")
+                            || nextTrimmed.startsWith("void ") || nextTrimmed.startsWith("private ")
+                            || nextTrimmed.startsWith("protected ") || nextTrimmed.startsWith("default "))) {
+                        continue;
                     }
                 }
 

@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class EliudsEggsTest {
+
     @Test
     @DisplayName("0 eggs")
     public void test0Eggs() {
@@ -35,4 +36,5 @@ public class EliudsEggsTest {
         assertThat(new EliudsEggs().eggCount(2000000000))
                 .isEqualTo(13);
     }
+
 }

@@ -1,4 +1,3 @@
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -6,107 +5,116 @@ import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class IsogramCheckerTest {
-    private IsogramChecker isogramChecker;
-    
-    @BeforeEach
-    public void setUp() {
-        isogramChecker = new IsogramChecker();
-    }
 
     @Test
     @DisplayName("empty string")
-    public void testEmptyString() {
-        assertThat(isogramChecker.isIsogram("")).isTrue();
+    public void emptyString() {
+        assertThat(new IsogramChecker().isIsogram(""))
+                .isTrue();
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("isogram with only lower case characters")
-    public void testLowercaseIsogram() {
-        assertThat(isogramChecker.isIsogram("isogram")).isTrue();
+    public void isogramWithOnlyLowerCaseCharacters() {
+        assertThat(new IsogramChecker().isIsogram("isogram"))
+                .isTrue();
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("word with one duplicated character")
-    public void testNotIsogram() {
-        assertThat(isogramChecker.isIsogram("eleven")).isFalse();
+    public void wordWithOneDuplicatedCharacter() {
+        assertThat(new IsogramChecker().isIsogram("eleven"))
+                .isFalse();
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("word with one duplicated character from the end of the alphabet")
-    public void testDuplicateEndAlphabet() {
-        assertThat(isogramChecker.isIsogram("zzyzx")).isFalse();
+    public void wordWithOneDuplicatedCharacterFromTheEndOfTheAlphabet() {
+        assertThat(new IsogramChecker().isIsogram("zzyzx"))
+                .isFalse();
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("longest reported english isogram")
-    public void testMediumLongIsogram() {
-        assertThat(isogramChecker.isIsogram("subdermatoglyphic")).isTrue();
+    public void longestReportedEnglishIsogram() {
+        assertThat(new IsogramChecker().isIsogram("subdermatoglyphic"))
+                .isTrue();
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("word with duplicated character in mixed case")
-    public void testCaseInsensitive() {
-        assertThat(isogramChecker.isIsogram("Alphabet")).isFalse();
+    public void wordWithDuplicatedCharacterInMixedCase() {
+        assertThat(new IsogramChecker().isIsogram("Alphabet"))
+                .isFalse();
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("word with duplicated character in mixed case, lowercase first")
-    public void testDuplicateMixedCase() {
-        assertThat(isogramChecker.isIsogram("alphAbet")).isFalse();
+    public void wordWithDuplicatedCharacterInMixedCaseLowercaseFirst() {
+        assertThat(new IsogramChecker().isIsogram("alphAbet"))
+                .isFalse();
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("hypothetical isogrammic word with hyphen")
-    public void testIsogramWithHyphen() {
-        assertThat(isogramChecker.isIsogram("thumbscrew-japingly")).isTrue();
+    public void hypotheticalIsogrammicWordWithHyphen() {
+        assertThat(new IsogramChecker().isIsogram("thumbscrew-japingly"))
+                .isTrue();
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("hypothetical word with duplicated character following hyphen")
-    public void testIsogramWithDuplicatedCharAfterHyphen() {
-        assertThat(isogramChecker.isIsogram("thumbscrew-jappingly")).isFalse();
+    public void hypotheticalWordWithDuplicatedCharacterFollowingHyphen() {
+        assertThat(new IsogramChecker().isIsogram("thumbscrew-jappingly"))
+                .isFalse();
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("isogram with duplicated hyphen")
-    public void testIsogramWithDuplicatedHyphen() {
-        assertThat(isogramChecker.isIsogram("six-year-old")).isTrue();
+    public void isogramWithDuplicatedHyphen() {
+        assertThat(new IsogramChecker().isIsogram("six-year-old"))
+                .isTrue();
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("made-up name that is an isogram")
-    public void testMadeUpNameThatIsAnIsogram() {
-        assertThat(isogramChecker.isIsogram("Emily Jung Schwartzkopf")).isTrue();
+    public void madeUpNameThatIsAnIsogram() {
+        assertThat(new IsogramChecker().isIsogram("Emily Jung Schwartzkopf"))
+                .isTrue();
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("duplicated character in the middle")
-    public void testDuplicatedCharacterInTheMiddleIsNotIsogram() {
-        assertThat(isogramChecker.isIsogram("accentor")).isFalse();
+    public void duplicatedCharacterInTheMiddle() {
+        assertThat(new IsogramChecker().isIsogram("accentor"))
+                .isFalse();
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("same first and last characters")
-    public void testSameFirstAndLast() {
-        assertThat(new IsogramChecker().isIsogram("angola")).isFalse();
+    public void sameFirstAndLastCharacters() {
+        assertThat(new IsogramChecker().isIsogram("angola"))
+                .isFalse();
     }
 
     @Disabled("Remove to run test")
     @Test
     @DisplayName("word with duplicated character and with two hyphens")
-    public void testDuplicatedCharacterAndTwoHyphens() {
-        assertThat(new IsogramChecker().isIsogram("up-to-date")).isFalse();
+    public void wordWithDuplicatedCharacterAndWithTwoHyphens() {
+        assertThat(new IsogramChecker().isIsogram("up-to-date"))
+                .isFalse();
     }
+
 }
