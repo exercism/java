@@ -16,7 +16,7 @@
       "build.gradle"
     ]
   },
-  "blurb": "Add parity bits to a message for transmission",
+  "blurb": "Add parity bits to a message for transmission.",
   "source": "Kah Goh",
   "source_url": "https://github.com/exercism/problem-specifications/pull/2543"
 }
