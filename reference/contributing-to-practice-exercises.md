@@ -68,7 +68,13 @@ bin/configlet sync --tests --update --exercise <exercise-slug>
 ```
 
 Note that this only updates the `.meta/tests.toml` file.
-Any tests that were added or updated should be implemented in the exercise's unit tests!
+To regenerate the JUnit test suite from `.meta/tests.toml` and the canonical data, run:
+
+```sh
+bin/generate-tests -e <exercise-slug>
+```
+
+If an exercise uses a custom `.meta/template.hbs` or helper (see [the test generator guide](../test-generator/README.md)), update it as needed before regenerating, then verify the tests and Checkstyle pass (`./gradlew :practice:<exercise-slug>:check` from `exercises/`).
 
 Syncing is _not_ required for Java specific exercises.
 
