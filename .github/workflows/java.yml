@@ -24,6 +24,10 @@ jobs:
         with:
           java-version: 25
           distribution: "temurin"
+          cache: gradle
+          cache-dependency-path: |
+            test-generator/**/*.gradle*
+            test-generator/gradle/wrapper/gradle-wrapper.properties
       - name: Run test-generator tests and installDist
         run: ./gradlew test installDist
         working-directory: test-generator
@@ -39,6 +43,10 @@ jobs:
         with:
           java-version: 25
           distribution: "temurin"
+          cache: gradle
+          cache-dependency-path: |
+            exercises/**/*.gradle*
+            exercises/**/gradle-wrapper.properties
       - name: Check if tests compile cleanly with starter sources
         run: ./gradlew compileStarterTestJava --continue
         working-directory: exercises
@@ -56,6 +64,10 @@ jobs:
         with:
           java-version: 25
           distribution: "temurin"
+          cache: gradle
+          cache-dependency-path: |
+            exercises/**/*.gradle*
+            exercises/**/gradle-wrapper.properties
       - name: Check if changed exercise tests compile cleanly
         run: bin/build-changed-exercise
 
@@ -70,6 +82,10 @@ jobs:
         with:
           java-version: 25
           distribution: "temurin"
+          cache: gradle
+          cache-dependency-path: |
+            exercises/**/*.gradle*
+            exercises/**/gradle-wrapper.properties
       - name: Run checkstyle
         run: ./gradlew check --exclude-task test --continue
         working-directory: exercises
@@ -87,6 +103,10 @@ jobs:
         with:
           java-version: 25
           distribution: "temurin"
+          cache: gradle
+          cache-dependency-path: |
+            exercises/**/*.gradle*
+            exercises/**/gradle-wrapper.properties
       - name: Lint changed exercises
         run: bin/lint-changed-exercise
 
@@ -130,6 +150,10 @@ jobs:
         with:
           java-version: 25
           distribution: "temurin"
+          cache: gradle
+          cache-dependency-path: |
+            exercises/**/*.gradle*
+            exercises/**/gradle-wrapper.properties
       - name: Test changed exercises using java-test-runner
         run: bin/test-changed-exercise
       - name: Print summary
