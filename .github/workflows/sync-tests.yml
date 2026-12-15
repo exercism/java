@@ -29,6 +29,11 @@ jobs:
           distribution: "temurin"
 
       - name: Fetch configlet
+        # GITHUB_TOKEN is not set when we run the fetch script, because we're in
+        # a composite action. Set GH_TOKEN so that `gh release download` can
+        # make authenticated requests (it fails otherwise).
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: ./bin/fetch-configlet
 
       - name: Run configlet sync --tests and capture output
