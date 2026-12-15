@@ -29,6 +29,8 @@ jobs:
           distribution: "temurin"
 
       - name: Fetch configlet
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./bin/fetch-configlet
 
       - name: Run configlet sync --tests and capture output
