@@ -10,6 +10,11 @@ jobs:
     uses: exercism/github-actions/.github/workflows/configlet-sync.yml@main
 
   sync-tests:
+    if: github.repository_owner == 'exercism' # Stops this job from running on forks
     needs: call-gha-workflow
+    permissions:
+      issues: write
+      contents: write
+      pull-requests: write
     uses: ./.github/workflows/sync-tests.yml
     secrets: inherit
