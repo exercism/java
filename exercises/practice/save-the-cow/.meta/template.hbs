@@ -1,0 +1,43 @@
+import io.reactivex.rxjava3.core.Observable;
+import io.reactivex.rxjava3.observers.TestObserver;
+import io.reactivex.rxjava3.subjects.PublishSubject;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+public class SaveTheCowTest {
+
+{{#each testCases}}
+    {{#if disabled~}}
+    @Disabled("Remove to run test")
+    {{/if~}}
+    @Test
+    {{{displayNameAnnotation}}}
+    public void {{methodName}}() {
+        SaveTheCow game = new SaveTheCow();
+        PublishSubject<Character> guesses = PublishSubject.create();
+        Observable<State> stateObservable = game.play({{{formattedInputs.word}}}, guesses);
+        TestObserver<State> stateObserver = stateObservable.test();
+
+        try {
+            {{~#each rawCase.input.guesses}}
+            guesses.onNext('{{escapeJava this}}');
+            {{~/each}}
+            {{#if expectedError}}
+            stateObserver.assertError(error -> error instanceof GameAlreadyFinishedException
+                && error.getMessage().equals("{{{escapeJava expectedErrorMessage}}}"));
+            {{else}}
+            stateObserver.assertNoErrors();
+            assertThat(stateObserver.values()).last().isEqualTo(new State(
+                "{{{escapeJava rawCase.expected.maskedWord}}}",
+                Outcome.{{#if (eq rawCase.expected.state "Ongoing")}}ONGOING{{else}}{{#if (eq rawCase.expected.state "Win")}}WIN{{else}}LOSS{{/if}}{{/if}},
+                {{{formatJava rawCase.expected.remainingFailures}}}
+            ));{{/if}}
+        } finally {
+            stateObserver.dispose();
+        }
+    }
+{{/each}}
+}

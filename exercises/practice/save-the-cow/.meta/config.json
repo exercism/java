@@ -1,0 +1,28 @@
+{
+  "authors": [
+    "kahgoh"
+  ],
+  "files": {
+    "solution": [
+      "src/main/java/SaveTheCow.java"
+    ],
+    "test": [
+      "src/test/java/SaveTheCowTest.java"
+    ],
+    "example": [
+      ".meta/src/reference/java/GameAlreadyFinishedException.java",
+      ".meta/src/reference/java/Outcome.java",
+      ".meta/src/reference/java/SaveTheCow.java",
+      ".meta/src/reference/java/State.java"
+    ],
+    "editor": [
+      "src/main/java/GameAlreadyFinishedException.java",
+      "src/main/java/Outcome.java",
+      "src/main/java/State.java"
+    ],
+    "invalidator": [
+      "build.gradle"
+    ]
+  },
+  "blurb": "Implement a word-guessing game."
+}
