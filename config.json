@@ -1922,10 +1922,9 @@
         "name": "Hangman",
         "uuid": "ab3f8bf4-cfae-4f7a-b134-bb0fa4fafa63",
         "practices": [],
-        "prerequisites": [
-          "enums"
-        ],
-        "difficulty": 8
+        "prerequisites": [],
+        "difficulty": 8,
+        "status": "deprecated"
       },
       {
         "slug": "list-ops",
@@ -2020,6 +2019,16 @@
           "arrays",
           "exceptions",
           "strings"
+        ],
+        "difficulty": 8
+      },
+      {
+        "slug": "save-the-cow",
+        "name": "Save the Cow",
+        "uuid": "7a288b3c-f9bc-4c98-942d-1715998ce22f",
+        "practices": [],
+        "prerequisites": [
+          "enums"
         ],
         "difficulty": 8
       },
